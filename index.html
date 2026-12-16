@@ -108,6 +108,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rep h4{margin:0;font:600 13px var(--fb);color:var(--blue)}
 .rep p{margin:0}
 .rep i.j{font-style:normal;color:var(--muted)}
+.gal{margin-top:48px}
+.galhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.galhead h3{font-size:24px;color:var(--ink)}
+.galhead h3.gtitle{font-family:var(--fd);font-weight:600}
+.galnav{display:flex;align-items:center;gap:10px;font:600 14px var(--fd);color:var(--muted);font-variant-numeric:tabular-nums}
+.galnav button{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;font-size:22px;cursor:pointer}
+.galnav button:hover{border-color:var(--navy)}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;outline-offset:4px}
+.gtrack::-webkit-scrollbar{display:none}
+.gslide{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0}
+.gslide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.gslide figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--ink)}
+.gslide figcaption em{font-style:normal;color:var(--muted)}
+.gslide .tag{display:inline-block;margin-right:8px;font:600 12px var(--fb);background:var(--navy);color:#fff;padding:2px 8px;border-radius:4px}
 @media(max-width:900px){.axes{grid-template-columns:1fr}}
 @media(max-width:480px){.axtop{grid-template-columns:1fr;text-align:center}.axtop img{margin:0 auto}.subs li{grid-template-columns:1fr;gap:2px}}
 </style>
@@ -150,6 +164,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         </div>
       </article>
     </div>
+    <div class="gal">
+      <div class="galhead"><h3 class="gtitle">RESEARCH Graphical abstract</h3>
+        <div class="galnav"><button type="button" id="gprev" aria-label="이전 이미지">‹</button><span id="gcount" aria-live="polite">1 / 3</span><button type="button" id="gnext" aria-label="다음 이미지">›</button></div></div>
+      <div class="gtrack" id="gtrack" tabindex="0" aria-label="RESEARCH Graphical abstract">
+        <figure class="gslide"><a href="img/ga-sargassum.jpg" target="_blank" rel="noopener"><img src="img/ga-sargassum.jpg" alt="괭생이모자반 추출물 NLC 제조, 저장 조건, 분석 결과를 정리한 그래픽 초록" loading="lazy"></a>
+          <figcaption><span class="tag"><span class="ko">식품나노제형화</span><span class="en">Nano-formulation</span></span><i>Sargassum horneri</i> extracts loaded nanostructured lipid carriers <em>· Food Bioscience, 2023</em></figcaption></figure>
+        <figure class="gslide"><a href="img/ga-curcumin.jpg" target="_blank" rel="noopener"><img src="img/ga-curcumin.jpg" alt="커큐민 NLC의 위장관 소화 단계별 방출과 입자 크기 변화 그래픽 초록" loading="lazy"></a>
+          <figcaption><span class="tag"><span class="ko">식품나노제형화</span><span class="en">Nano-formulation</span></span>Digestion stability of curcumin-loaded nanostructured lipid carrier <em>· LWT, 2022</em></figcaption></figure>
+        <figure class="gslide"><a href="img/ga-pectin.jpg" target="_blank" rel="noopener"><img src="img/ga-pectin.jpg" alt="용암해수 전기투석수 농도에 따른 저메톡실 펙틴 겔화와 물성 그래픽 초록" loading="lazy"></a>
+          <figcaption><span class="tag"><span class="ko">식품물성</span><span class="en">Physical properties</span></span>Impact of diverse mineral hardness in electrodialysis water on the ionotropic gelation mechanism of low methoxyl pectin <em>· Int. J. Biol. Macromol., 2024</em></figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -176,6 +202,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .grp{margin-top:28px}
 .grp h4{margin:0 0 12px;font-size:16px;color:var(--ink);border-bottom:2px solid var(--tan);display:inline-block;padding-bottom:2px}
 .mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.mem.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mem.wide .m{padding:16px 20px;gap:18px}
+.mem.wide .m img{width:76px;height:76px}
+@media(max-width:640px){.mem.wide{grid-template-columns:1fr}}
 .alum{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 28px}
 .alum li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .alum li span{color:var(--muted);text-align:right}
@@ -219,21 +249,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
     </div>
     <div class="grp"><h4><span class="ko">박사과정</span><span class="en">Ph.D. students</span></h4>
-      <div class="mem">
-        <div class="m"><img src="img/yi-hyeyoon.jpg" alt="이혜윤 사진" style="object-position:center"><div><span class="d">Ph.D.</span><b><span class="ko">이혜윤</span><span class="en">Yi Hye-Yoon</span></b></div></div>
-        <div class="m"><img src="img/choi-dami.jpg" alt="최다미 사진" style="object-position:center"><div><span class="d">Ph.D.</span><b><span class="ko">최다미</span><span class="en">Choi Da-Mi</span></b></div></div>
+      <div class="mem wide">
+        <div class="m"><img src="img/yi-hyeyoon.jpg" alt="이혜윤 사진" style="object-position:center"><div><span class="d">Ph.D.</span><b><span class="ko">이혜윤</span><span class="en">Yi Hye-Yoon</span></b><p><span class="ko">식품유변학, 식품콜로이드, 미세제형화, 식품업사이클링</span><span class="en">Food rheology, food colloids, micro-formulation, food upcycling</span></p></div></div>
+        <div class="m"><img src="img/choi-dami.jpg" alt="최다미 사진" style="object-position:center"><div><span class="d">Ph.D.</span><b><span class="ko">최다미</span><span class="en">Choi Da-Mi</span></b><p><span class="ko">식육가공, 식품단백질, 효소가수분해, 식품업사이클링</span><span class="en">Meat processing, food proteins, enzymatic hydrolysis, food upcycling</span></p></div></div>
+        <div class="m"><img src="img/mun-jiwoo.jpg" alt="문지우 사진" style="object-position:center"><div><span class="d"><span class="ko">Ph.D. · 2027년 3월 진학</span><span class="en">Ph.D. · from March 2027</span></span><b><span class="ko">문지우</span><span class="en">Mun Ji-Woo</span></b><p><span class="ko">유단백질, 식품콜로이드, 식품냉동, 식품물성, 천연물 추출</span><span class="en">Milk proteins, food colloids, food freezing, food physical properties, natural product extraction</span></p></div></div>
       </div></div>
     <div class="grp"><h4><span class="ko">석사과정</span><span class="en">M.S. students</span></h4>
-      <div class="mem">
-        <div class="m"><img src="img/mun-jiwoo.jpg" alt="문지우 사진" style="object-position:center"><div><span class="d">M.S.</span><b><span class="ko">문지우</span><span class="en">Mun Ji-Woo</span></b></div></div>
+      <div class="mem wide">
+        <div class="m"><img src="img/choi-jungyeon.jpg" alt="최정연 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 학석연계과정</span><span class="en">M.S. · BS–MS track</span></span><b><span class="ko">최정연</span><span class="en">Choi Jung-Yeon</span></b><p><span class="ko">식품업사이클링, 식품냉동, 식품저장</span><span class="en">Food upcycling, food freezing, food storage</span></p></div></div>
+        <div class="m"><img src="img/m14.png" alt=""><div><span class="d"><span class="ko">M.S. · 학석연계과정</span><span class="en">M.S. · BS–MS track</span></span><b><span class="ko">김지민</span><span class="en">Kim Ji-Min</span></b><p><span class="ko">식품나노제형화, 식품단백질, 식품냉동</span><span class="en">Food nano-formulation, food proteins, food freezing</span></p></div></div>
+        <div class="m"><img src="img/m3.png" alt=""><div><span class="d"><span class="ko">M.S. · 2027년 3월 입학</span><span class="en">M.S. · from March 2027</span></span><b><span class="ko">김태우</span><span class="en">Kim Tae-Woo</span></b><p><span class="ko">효소가수분해, 식육가공, 식품단백질, 식품업사이클링, 식품냉동</span><span class="en">Enzymatic hydrolysis, meat processing, food proteins, food upcycling, food freezing</span></p></div></div>
       </div></div>
     <div class="grp"><h4><span class="ko">학부연구생</span><span class="en">Undergraduate researchers</span></h4>
-      <div class="mem">
-        <div class="m"><img src="img/m17.png" alt=""><div><span class="d">B.S.</span><b><span class="ko">최정연</span><span class="en">Choi Jung-Yeon</span></b></div></div>
-        <div class="m"><img src="img/m14.png" alt=""><div><span class="d">B.S.</span><b><span class="ko">김지민</span><span class="en">Kim Ji-Min</span></b></div></div>
-        <div class="m"><img src="img/m3.png" alt=""><div><span class="d">B.S.</span><b><span class="ko">김태우</span><span class="en">Kim Tae-Woo</span></b></div></div>
-        <div class="m"><img src="img/m16.png" alt=""><div><span class="d">B.S.</span><b><span class="ko">최예진</span><span class="en">Choi Ye-Jin</span></b></div></div>
-        <div class="m"><img src="img/m7.png" alt=""><div><span class="d">B.S.</span><b>이현지</b></div></div>
+      <div class="mem wide">
+        <div class="m"><img src="img/m16.png" alt=""><div><span class="d"><span class="ko">B.S. · 2027년 3학년</span><span class="en">B.S. · 3rd year in 2027</span></span><b><span class="ko">최예진</span><span class="en">Choi Ye-Jin</span></b></div></div>
+        <div class="m"><img src="img/m7.png" alt=""><div><span class="d"><span class="ko">B.S. · 2027년 3학년</span><span class="en">B.S. · 3rd year in 2027</span></span><b>이현지</b></div></div>
       </div></div>
     <div class="grp"><h4><span class="ko">졸업생</span><span class="en">Alumni</span></h4>
       <ul class="alum">
@@ -444,6 +474,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   gpager.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&!t.disabled)gshow(+t.dataset.p,true)});
   gshow(1,false);
 
+
+  const gt=document.getElementById('gtrack'),gn=gt.children.length,gc=document.getElementById('gcount');
+  const gi=()=>Math.round(gt.scrollLeft/(gt.clientWidth+16));
+  const ggo=i=>{i=(i+gn)%gn;gt.scrollTo({left:i*(gt.clientWidth+16),behavior:'smooth'})};
+  document.getElementById('gprev').onclick=()=>ggo(gi()-1);
+  document.getElementById('gnext').onclick=()=>ggo(gi()+1);
+  gt.addEventListener('scroll',()=>{gc.textContent=(Math.min(gn,Math.round(gt.scrollLeft/(gt.clientWidth+16))+1))+' / '+gn},{passive:true});
+  gt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ggo(gi()+1)}if(e.key==='ArrowLeft'){e.preventDefault();ggo(gi()-1)}});
   document.getElementById('copy').onclick=function(){
     const t=document.getElementById('mail').textContent,b=this,o=b.innerHTML;
     const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r)};
