@@ -23,6 +23,39 @@ h1,h2,h3{font-family:var(--fk);font-weight:400;line-height:1.15;text-wrap:balanc
 a{color:inherit}:focus-visible{outline:3px solid var(--tan);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+
+<style>
+/* polish: touch targets, hover only where hover exists, press feedback, no layout shift */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+p,li,figcaption{text-wrap:pretty}
+img{height:auto}
+.links a{min-height:44px;display:inline-flex;align-items:center;transition:background-color .15s ease,opacity .15s ease}
+.lang button{min-height:40px;min-width:44px;transition:background-color .15s ease,color .15s ease}
+.chips a{display:inline-flex;align-items:center;min-height:44px;transition:color .15s ease}
+.row button{min-height:44px;padding:0 18px}
+.pager button{min-width:44px;height:44px;transition:background-color .15s ease,border-color .15s ease}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:scale(.97);transition:transform .1s ease-out}
+.pubs .t a{transition:color .15s ease}
+.glist{min-height:calc(5 * 96px)}
+@media(max-width:860px){.glist{min-height:0}}
+@media (hover:hover){.strip:hover .track{animation-play-state:paused}}
+@media (hover:none){
+  .links a:hover{background:none;opacity:.85}
+  .chips a:hover,.pubs .t a:hover{color:inherit}
+  .galnav button:hover{border-color:var(--line)}
+}
+/* surfaces: soft layered shadows instead of hard borders, subtle image outlines */
+:root{--ring:light-dark(rgba(7,22,41,.07),rgba(255,255,255,.08));--lift:light-dark(rgba(7,22,41,.05),rgba(0,0,0,.35))}
+.m,.grant{border-color:transparent!important;box-shadow:0 0 0 1px var(--ring),0 1px 2px var(--lift),0 4px 12px var(--lift);transition:box-shadow .2s ease,transform .2s ease}
+@media (hover:hover){.m:hover,.grant:hover{box-shadow:0 0 0 1px var(--ring),0 2px 4px var(--lift),0 8px 20px var(--lift)}}
+.rep{box-shadow:inset 0 0 0 1px var(--ring)}
+.photo,.m img,.cover.img,.gslide img{outline:1px solid var(--ring);outline-offset:-1px}
+.gslide img{border-color:transparent!important}
+.mem.wide .m{border-radius:10px}
+.mem.wide .m img{border-radius:50%}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
 </head>
 <body>
 <div id="app" data-lang="ko">
@@ -44,7 +77,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 <header class="top">
   <div class="in nav">
-    <a class="brand" href="#home"><img src="img/m22.png" alt="">FPL <small><span class="ko">식품가공공정연구실</span><span class="en">Food Processing Lab</span></small></a>
+    <a class="brand" href="#home"><img width="584" height="709" src="img/m22.png" alt="">FPL <small><span class="ko">식품가공공정연구실</span><span class="en">Food Processing Lab</span></small></a>
     <nav class="links" aria-label="Menu">
       <a href="#research"><span class="ko">연구분야</span><span class="en">Research</span></a>
       <a href="#people"><span class="ko">구성원</span><span class="en">People</span></a>
@@ -83,7 +116,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
     </div>
     <div class="hpic">
-      <img class="logo" src="img/m22.png" alt="FPL 연구실 로고: 노루 마스코트가 있는 방패 엠블럼">
+      <img width="584" height="709" class="logo" src="img/m22.png" alt="FPL 연구실 로고: 노루 마스코트가 있는 방패 엠블럼">
     </div>
   </div>
 </section>
@@ -132,7 +165,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <div class="axes">
       <article class="ax">
-        <div class="axtop"><img src="img/m9.png" alt="">
+        <div class="axtop"><img loading="lazy" decoding="async" width="283" height="227" src="img/m9.png" alt="">
           <div><div class="axno"><span class="ko">연구축 1</span><span class="en">Axis 1</span></div>
           <h3><span class="ko">식품업사이클링과<br>식품나노제형화</span><span class="en">Food upcycling &amp; food nano-formulation</span></h3></div></div>
         <p class="desc"><span class="ko">감귤 부산물, 곤충, 해조류, 축산 부산물 같은 제주 자원을 업사이클링해 기능성 소재로 만들고, 식품 에멀젼과 리포좀·NLC 같은 나노제형으로 그 기능이 식품 속에서 유지되도록 설계합니다.</span><span class="en">We upcycle Jeju resources such as citrus by-products, insects, seaweed and livestock by-products into functional ingredients, and use food emulsions and nano-formulations (liposomes, NLC) to keep their function intact in food.</span></p>
@@ -148,7 +181,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         </div>
       </article>
       <article class="ax">
-        <div class="axtop"><img src="img/m17.png" alt="">
+        <div class="axtop"><img loading="lazy" decoding="async" width="288" height="216" src="img/m17.png" alt="">
           <div><div class="axno"><span class="ko">연구축 2</span><span class="en">Axis 2</span></div>
           <h3><span class="ko">식품 냉동과<br>물성 기반 가공 공정</span><span class="en">Food freezing, physical properties &amp; processing</span></h3></div></div>
         <p class="desc"><span class="ko">냉동·해동, 건조, 초음파 같은 공정 조건이 식품 품질에 미치는 영향을 물성·이화학 분석으로 밝히고, 냉동 농산물, 냉동 유제품, 가정간편식처럼 현장에서 쓰이는 제품 기술로 연결합니다.</span><span class="en">We measure how freezing, thawing, drying and ultrasound change food quality, and carry the results into real products such as frozen produce, frozen dairy and home meal replacements.</span></p>
@@ -168,11 +201,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div class="galhead"><h3 class="gtitle">RESEARCH Graphical abstract</h3>
         <div class="galnav"><button type="button" id="gprev" aria-label="이전 이미지">‹</button><span id="gcount" aria-live="polite">1 / 3</span><button type="button" id="gnext" aria-label="다음 이미지">›</button></div></div>
       <div class="gtrack" id="gtrack" tabindex="0" aria-label="RESEARCH Graphical abstract">
-        <figure class="gslide"><a href="img/ga-sargassum.jpg" target="_blank" rel="noopener"><img src="img/ga-sargassum.jpg" alt="괭생이모자반 추출물 NLC 제조, 저장 조건, 분석 결과를 정리한 그래픽 초록" loading="lazy"></a>
+        <figure class="gslide"><a href="img/ga-sargassum.jpg" target="_blank" rel="noopener"><img width="1800" height="695" src="img/ga-sargassum.jpg" alt="괭생이모자반 추출물 NLC 제조, 저장 조건, 분석 결과를 정리한 그래픽 초록" loading="lazy"></a>
           <figcaption><span class="tag"><span class="ko">식품나노제형화</span><span class="en">Nano-formulation</span></span><i>Sargassum horneri</i> extracts loaded nanostructured lipid carriers <em>· Food Bioscience, 2023</em></figcaption></figure>
-        <figure class="gslide"><a href="img/ga-curcumin.jpg" target="_blank" rel="noopener"><img src="img/ga-curcumin.jpg" alt="커큐민 NLC의 위장관 소화 단계별 방출과 입자 크기 변화 그래픽 초록" loading="lazy"></a>
+        <figure class="gslide"><a href="img/ga-curcumin.jpg" target="_blank" rel="noopener"><img width="1597" height="886" src="img/ga-curcumin.jpg" alt="커큐민 NLC의 위장관 소화 단계별 방출과 입자 크기 변화 그래픽 초록" loading="lazy"></a>
           <figcaption><span class="tag"><span class="ko">식품나노제형화</span><span class="en">Nano-formulation</span></span>Digestion stability of curcumin-loaded nanostructured lipid carrier <em>· LWT, 2022</em></figcaption></figure>
-        <figure class="gslide"><a href="img/ga-pectin.jpg" target="_blank" rel="noopener"><img src="img/ga-pectin.jpg" alt="용암해수 전기투석수 농도에 따른 저메톡실 펙틴 겔화와 물성 그래픽 초록" loading="lazy"></a>
+        <figure class="gslide"><a href="img/ga-pectin.jpg" target="_blank" rel="noopener"><img width="1800" height="720" src="img/ga-pectin.jpg" alt="용암해수 전기투석수 농도에 따른 저메톡실 펙틴 겔화와 물성 그래픽 초록" loading="lazy"></a>
           <figcaption><span class="tag"><span class="ko">식품물성</span><span class="en">Physical properties</span></span>Impact of diverse mineral hardness in electrodialysis water on the ionotropic gelation mechanism of low methoxyl pectin <em>· Int. J. Biol. Macromol., 2024</em></figcaption></figure>
       </div>
     </div>
@@ -220,7 +253,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="in">
     <div class="head"><h2><span class="ko">구성원</span><span class="en">People</span></h2></div>
     <div class="pi">
-      <img class="photo" src="img/pi.jpg" alt="천지연 교수 사진">
+      <img loading="lazy" decoding="async" width="480" height="640" class="photo" src="img/pi.jpg" alt="천지연 교수 사진">
       <div>
         <h3><span class="ko">천지연 교수</span><span class="en">Prof. Chun Ji-Yeon</span></h3>
         <div class="role"><span class="ko">연구책임자 · 식품가공학</span><span class="en">Principal Investigator · Food Processing</span></div>
@@ -250,20 +283,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <div class="grp"><h4><span class="ko">박사과정</span><span class="en">Ph.D. students</span></h4>
       <div class="mem wide">
-        <div class="m"><img src="img/yi-hyeyoon.jpg" alt="이혜윤 사진" style="object-position:center"><div><span class="d">Ph.D.</span><b><span class="ko">이혜윤</span><span class="en">Yi Hye-Yoon</span></b><p><span class="ko">식품유변학, 식품콜로이드, 미세제형화, 식품업사이클링</span><span class="en">Food rheology, food colloids, micro-formulation, food upcycling</span></p></div></div>
-        <div class="m"><img src="img/choi-dami.jpg" alt="최다미 사진" style="object-position:center"><div><span class="d">Ph.D.</span><b><span class="ko">최다미</span><span class="en">Choi Da-Mi</span></b><p><span class="ko">식육가공, 식품단백질, 효소가수분해, 식품업사이클링</span><span class="en">Meat processing, food proteins, enzymatic hydrolysis, food upcycling</span></p></div></div>
-        <div class="m"><img src="img/mun-jiwoo.jpg" alt="문지우 사진" style="object-position:center"><div><span class="d"><span class="ko">Ph.D. · 2027년 3월 진학</span><span class="en">Ph.D. · from March 2027</span></span><b><span class="ko">문지우</span><span class="en">Mun Ji-Woo</span></b><p><span class="ko">유단백질, 식품콜로이드, 식품냉동, 식품물성, 천연물 추출</span><span class="en">Milk proteins, food colloids, food freezing, food physical properties, natural product extraction</span></p></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/yi-hyeyoon.jpg" alt="이혜윤 사진" style="object-position:center"><div><span class="d">Ph.D.</span><b><span class="ko">이혜윤</span><span class="en">Yi Hye-Yoon</span></b><p><span class="ko">식품콜로이드, 미세제형화</span><span class="en">Food colloids, micro-formulation</span></p></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/choi-dami.jpg" alt="최다미 사진" style="object-position:center"><div><span class="d">Ph.D.</span><b><span class="ko">최다미</span><span class="en">Choi Da-Mi</span></b><p><span class="ko">식육가공, 식품단백질</span><span class="en">Meat processing, food proteins</span></p></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/mun-jiwoo.jpg" alt="문지우 사진" style="object-position:center"><div><span class="d"><span class="ko">Ph.D. · 2027년 3월 진학</span><span class="en">Ph.D. · from March 2027</span></span><b><span class="ko">문지우</span><span class="en">Mun Ji-Woo</span></b><p><span class="ko">식품단백질, 식품냉동</span><span class="en">Food proteins, food freezing</span></p></div></div>
       </div></div>
     <div class="grp"><h4><span class="ko">석사과정</span><span class="en">M.S. students</span></h4>
       <div class="mem wide">
-        <div class="m"><img src="img/choi-jungyeon.jpg" alt="최정연 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 학석연계과정</span><span class="en">M.S. · BS–MS track</span></span><b><span class="ko">최정연</span><span class="en">Choi Jung-Yeon</span></b><p><span class="ko">식품업사이클링, 식품냉동, 식품저장</span><span class="en">Food upcycling, food freezing, food storage</span></p></div></div>
-        <div class="m"><img src="img/m14.png" alt=""><div><span class="d"><span class="ko">M.S. · 학석연계과정</span><span class="en">M.S. · BS–MS track</span></span><b><span class="ko">김지민</span><span class="en">Kim Ji-Min</span></b><p><span class="ko">식품나노제형화, 식품단백질, 식품냉동</span><span class="en">Food nano-formulation, food proteins, food freezing</span></p></div></div>
-        <div class="m"><img src="img/m3.png" alt=""><div><span class="d"><span class="ko">M.S. · 2027년 3월 입학</span><span class="en">M.S. · from March 2027</span></span><b><span class="ko">김태우</span><span class="en">Kim Tae-Woo</span></b><p><span class="ko">효소가수분해, 식육가공, 식품단백질, 식품업사이클링, 식품냉동</span><span class="en">Enzymatic hydrolysis, meat processing, food proteins, food upcycling, food freezing</span></p></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/choi-jungyeon.jpg" alt="최정연 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 학석연계과정</span><span class="en">M.S. · BS–MS track</span></span><b><span class="ko">최정연</span><span class="en">Choi Jung-Yeon</span></b><p><span class="ko">식품업사이클링, 식품저장</span><span class="en">Food upcycling, food storage</span></p></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/kim-jimin.jpg" alt="김지민 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 학석연계과정</span><span class="en">M.S. · BS–MS track</span></span><b><span class="ko">김지민</span><span class="en">Kim Ji-Min</span></b><p><span class="ko">식품나노제형화, 식품단백질</span><span class="en">Food nano-formulation, food proteins</span></p></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/kim-taewoo.jpg" alt="김태우 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 2027년 3월 입학</span><span class="en">M.S. · from March 2027</span></span><b><span class="ko">김태우</span><span class="en">Kim Tae-Woo</span></b><p><span class="ko">식육가공, 효소가수분해</span><span class="en">Meat processing, enzymatic hydrolysis</span></p></div></div>
       </div></div>
     <div class="grp"><h4><span class="ko">학부연구생</span><span class="en">Undergraduate researchers</span></h4>
       <div class="mem wide">
-        <div class="m"><img src="img/m16.png" alt=""><div><span class="d"><span class="ko">B.S. · 2027년 3학년</span><span class="en">B.S. · 3rd year in 2027</span></span><b><span class="ko">최예진</span><span class="en">Choi Ye-Jin</span></b></div></div>
-        <div class="m"><img src="img/m7.png" alt=""><div><span class="d"><span class="ko">B.S. · 2027년 3학년</span><span class="en">B.S. · 3rd year in 2027</span></span><b>이현지</b></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/choi-yejin.jpg" alt="최예진 사진" style="object-position:center"><div><span class="d"><span class="ko">B.S. · 2027년 3학년</span><span class="en">B.S. · 3rd year in 2027</span></span><b><span class="ko">최예진</span><span class="en">Choi Ye-Jin</span></b></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="212" height="159" src="img/m7.png" alt=""><div><span class="d"><span class="ko">B.S. · 2027년 3학년</span><span class="en">B.S. · 3rd year in 2027</span></span><b>이현지</b></div></div>
       </div></div>
     <div class="grp"><h4><span class="ko">졸업생</span><span class="en">Alumni</span></h4>
       <ul class="alum">
@@ -349,17 +382,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="in">
     <div class="wgrid">
       <div>
-        <h3><img src="img/m19.png" alt=""><span class="ko">저서</span><span class="en">Books</span></h3>
+        <h3><img loading="lazy" decoding="async" width="225" height="158" src="img/m19.png" alt=""><span class="ko">저서</span><span class="en">Books</span></h3>
         <ul class="books">
-          <li class="book"><img class="cover img" src="img/book-foodeng.jpg" alt="재미있는 식품공학의 세계 표지"><div><div class="t"><a href="https://www.yes24.com/product/goods/117750060" style="text-decoration:none">재미있는 식품공학의 세계</a></div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · 수학사 · 2023 · ISBN 978-89-7140-742-4</div></div></li>
-          <li class="book"><img class="cover img" src="img/book-freezing.jpg" alt="원리로 배우는 식품 냉동학 표지"><div><div class="t"><a href="https://www.yes24.com/product/goods/63841087" style="text-decoration:none">원리로 배우는 식품 냉동학</a></div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · 수학사 · 2018 · ISBN 978-89-7140-718-9</div></div></li>
+          <li class="book"><img loading="lazy" decoding="async" width="348" height="480" class="cover img" src="img/book-foodeng.jpg" alt="재미있는 식품공학의 세계 표지"><div><div class="t"><a href="https://www.yes24.com/product/goods/117750060" style="text-decoration:none">재미있는 식품공학의 세계</a></div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · 수학사 · 2023 · ISBN 978-89-7140-742-4</div></div></li>
+          <li class="book"><img loading="lazy" decoding="async" width="350" height="480" class="cover img" src="img/book-freezing.jpg" alt="원리로 배우는 식품 냉동학 표지"><div><div class="t"><a href="https://www.yes24.com/product/goods/63841087" style="text-decoration:none">원리로 배우는 식품 냉동학</a></div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · 수학사 · 2018 · ISBN 978-89-7140-718-9</div></div></li>
           <li class="book"><div class="cover">기초<br>공학설계</div><div><div class="t">아열대 식품생명공학을 위한 기초공학설계</div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · C&amp;P · ISBN 979-11-87189-55-8</div></div></li>
           <li class="book"><div class="cover">제주<br>R&amp;D</div><div><div class="t">제주 지역주도형 R&amp;D 발굴 기획 고부가가치식품 기술개발</div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · C&amp;P · ISBN 978-89-97000-58-6</div></div></li>
           <li class="book"><div class="cover">실험<br>실습서</div><div><div class="t">아열대 식품생명공학 실험실습서</div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · C&amp;P · ISBN 979-11-87189-00-8</div></div></li>
         </ul>
       </div>
       <div>
-        <h3><img src="img/m16.png" alt=""><span class="ko">특허</span><span class="en">Patents</span></h3>
+        <h3><img loading="lazy" decoding="async" width="256" height="184" src="img/m16.png" alt=""><span class="ko">특허</span><span class="en">Patents</span></h3>
         <ul class="pats">
           <li class="pat"><span class="st app"><span class="ko">국제</span><span class="en">Intl.</span></span><div><div class="t">Composition for Improving Respiratory Disease Using an Extract of Sargassum horneri</div><div class="s no">2026.09</div></div></li>
           <li class="pat"><span class="st reg"><span class="ko">국내</span><span class="en">KR</span></span><div><div class="t">흑보리와 돼지감자의 혼합차의 제조 방법</div><div class="s no">10-2885094 · 2025.11</div></div></li>
@@ -374,7 +407,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         </ul>
       </div>
       <div class="grants">
-        <h3><img src="img/m1.png" alt=""><span class="ko">수주 연구과제</span><span class="en">Research grants</span></h3>
+        <h3><img loading="lazy" decoding="async" width="161" height="182" src="img/m1.png" alt=""><span class="ko">수주 연구과제</span><span class="en">Research grants</span></h3>
         <ul class="glist" id="glist"></ul>
         <nav class="pager" id="gpager" aria-label="Grant pages"></nav>
         <script>window.GRANTS=[{"t": "제주 농축산물 활용 가정간편식 제품 핵심기술 개발 및 사업화 지원", "p": "제주RISE센터", "f": "교육부", "s": "2025.10", "e": "2027.02", "n": 2, "r": "pi", "on": true}, {"t": "용암해수 부존 특성 연구·관리체계 고도화 및 산업화 연구", "p": "제주RISE센터", "f": "교육부", "s": "2025.10", "e": "2027.02", "n": 2, "r": "co", "on": true}, {"t": "반려동물 체중조절을 위한 나노제형 커큐민사료첨가제 개발", "p": "RISE", "f": "교육부", "s": "2025.09", "e": "2027.02", "n": 2, "r": "co", "on": true}, {"t": "축산·농산 부산물의 고부가가치 업사이클링 기술 개발 및 사업화", "p": "", "f": "중소벤처기업부", "s": "2025.04", "e": "2026.12", "n": 2, "r": "pi", "on": true}, {"t": "부산물 업사이클링 기술 기반 식이섬유 소재화 및 사업화", "p": "", "f": "제주특별자치도 · 농림축산식품부", "s": "2025.04", "e": "2026.12", "n": 4, "r": "pi", "on": true}, {"t": "가축 사료 첨가를 위한 곤충 단백질 소재 개발(검증)", "p": "", "f": "주식회사 체리부로", "s": "2024.12", "e": "2024.12", "n": 1, "r": "pi", "on": false}, {"t": "저지밀크를 활용한 고부가가치 유제품 개발 및 가공적합성 검증", "p": "", "f": "중소기업기술정보진흥원", "s": "2024.04", "e": "2025.03", "n": 1, "r": "pi", "on": false}, {"t": "제주원물을 활용한 RTD 제품화 컨설팅", "p": "", "f": "(재)제주테크노파크", "s": "2024.03", "e": "2024.11", "n": 1, "r": "pi", "on": false}, {"t": "제주 청정자원 기반 해양바이오 융복합 기술개발 및 실증 지원", "p": "청정바이오", "f": "한국연구재단", "s": "2024.03", "e": "2025.02", "n": 1, "r": "co", "on": false}, {"t": "제주자원 유래 항당뇨, 면역효과가 있는 메디바이오 소재 및 제품개발", "p": "", "f": "한국산업기술진흥원", "s": "2023.06", "e": "2025.12", "n": 3, "r": "pi", "on": false}, {"t": "제주 흑돼지 뒷다리를 이용한 풍미와 저장성이 높은 자연발효 생햄(fermented raw ham) 개발 및 제품화", "p": "", "f": "한국농업기술진흥원", "s": "2023.02", "e": "2023.11", "n": 1, "r": "pi", "on": false}, {"t": "제주 청정 원물을 활용한 펫푸드 개발", "p": "", "f": "한국연구재단", "s": "2022.07", "e": "2022.12", "n": 1, "r": "pi", "on": false}, {"t": "저탄소 청정 제주(CFI Jeju)를 위한 냉장 전기차량 기반 신선물류 배송체계 구축 기술 개발", "p": "", "f": "국토교통과학기술진흥원", "s": "2022.04", "e": "2023.12", "n": 2, "r": "pi", "on": false}, {"t": "제주산 노지감귤과 겨울비트의 열풍건조 및 복합건조 조건 확립", "p": "", "f": "(주)제우스", "s": "2021.10", "e": "2021.12", "n": 1, "r": "pi", "on": false}, {"t": "오레가노 오일을 이용한 에멀전 입자특성 분석", "p": "", "f": "국립농업과학원", "s": "2021.07", "e": "2021.08", "n": 1, "r": "pi", "on": false}, {"t": "곤충의 축산 사료화를 위한 가공 및 제형화 기술 개발", "p": "", "f": "농림식품기술기획평가원", "s": "2021.04", "e": "2023.12", "n": 3, "r": "pi", "on": false}, {"t": "용암해수 미네랄 기반 건강지향성 음료 특성화 사업", "p": "", "f": "한국산업기술진흥원", "s": "2021.04", "e": "2023.12", "n": 3, "r": "pi", "on": false}, {"t": "제주산 흰점박이꽃무지 단백질 가수분해물을 이용한 천연유화제 및 나노콜로이드 개발", "p": "", "f": "한국연구재단", "s": "2021.03", "e": "2022.02", "n": 1, "r": "pi", "on": false}, {"t": "수산식품 유래 건강기능식품 소재화 연구", "p": "", "f": "해양수산과학기술진흥원", "s": "2021.01", "e": "2024.06", "n": 1, "r": "co", "on": false}, {"t": "풋귤 유효성분의 추출공정 최적화 및 식품제형개발", "p": "", "f": "농림식품기술기획평가원", "s": "2021.01", "e": "2021.12", "n": 1, "r": "co", "on": false}, {"t": "지역 농산물 활용 신선 간편식 개발 및 기반기술 개발(지역1)(1주관)", "p": "", "f": "농촌진흥청", "s": "2021.01", "e": "2021.12", "n": 1, "r": "co", "on": false}, {"t": "수확시기별 제주산 농산물의 열풍건조 및 복합건조 조건 확립", "p": "", "f": "(주)제우스", "s": "2021.01", "e": "2021.09", "n": 1, "r": "pi", "on": false}];</script>
@@ -417,7 +450,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <div><dt><span class="ko">위치</span><span class="en">Location</span></dt><dd><span class="ko">제주대학교 공과대학 1호관 7212호 (제주시 제주대학로 102)</span><span class="en">Room 7212, Engineering Building 1, Jeju National University, 102 Jejudaehak-ro, Jeju</span></dd></div>
         <div><dt><span class="ko">전화</span><span class="en">Phone</span></dt><dd><span class="ko">064-754-3615</span><span class="en">+82-64-754-3615</span></dd></div>
       </dl>
-      <img src="img/m21.png" alt="">
+      <img loading="lazy" decoding="async" width="176" height="176" src="img/m21.png" alt="">
     </div>
     <div class="foot"><span>© 2026 FPL · Food Processing Lab, Jeju National University</span><span class="ko">식품가공공정연구실</span></div>
   </div>
@@ -432,7 +465,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   try{const s=localStorage.getItem('fpl-lang');if(s)setLang(s)}catch(e){}
 
   const imgs=[1,2,4,5,6,8,11,13,14,15,16,18,20];
-  const row=imgs.map(n=>`<img src="img/m${n}.png" alt="">`).join('');
+  const row=imgs.map(n=>`<img loading="lazy" decoding="async" src="img/m${n}.png" alt="">`).join('');
   document.getElementById('track').innerHTML=row+row;
 
 
