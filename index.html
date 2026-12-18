@@ -159,6 +159,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .galnav{display:flex;align-items:center;gap:10px;font:600 14px var(--fd);color:var(--muted);font-variant-numeric:tabular-nums}
 .galnav button{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;font-size:22px;cursor:pointer}
 .galnav button:hover{border-color:var(--navy)}
+#gplay{font-size:13px;letter-spacing:-1px}
 .gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;outline-offset:4px}
 .gtrack::-webkit-scrollbar{display:none}
 .gslide{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0}
@@ -210,7 +211,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <div class="gal">
       <div class="galhead"><h3 class="gtitle">RESEARCH Graphical abstract</h3>
-        <div class="galnav"><button type="button" id="gprev" aria-label="이전 이미지">‹</button><span id="gcount" aria-live="polite">1 / 3</span><button type="button" id="gnext" aria-label="다음 이미지">›</button></div></div>
+        <div class="galnav"><button type="button" id="gprev" aria-label="이전 이미지">‹</button><span id="gcount" aria-live="polite">1 / 3</span><button type="button" id="gnext" aria-label="다음 이미지">›</button><button type="button" id="gplay" aria-label="자동 넘김 멈춤" aria-pressed="false">❚❚</button></div></div>
       <div class="gtrack" id="gtrack" tabindex="0" aria-label="RESEARCH Graphical abstract">
         <figure class="gslide"><a href="img/ga-sargassum.jpg" target="_blank" rel="noopener"><img width="1800" height="695" src="img/ga-sargassum.jpg" alt="괭생이모자반 추출물 NLC 제조, 저장 조건, 분석 결과를 정리한 그래픽 초록" loading="lazy"></a>
           <figcaption><span class="tag"><span class="ko">식품나노제형화</span><span class="en">Nano-formulation</span></span><i>Sargassum horneri</i> extracts loaded nanostructured lipid carriers <em>· Food Bioscience, 2023</em></figcaption></figure>
@@ -557,6 +558,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   document.getElementById('gnext').onclick=()=>ggo(gi()+1);
   gt.addEventListener('scroll',()=>{gc.textContent=(Math.min(gn,Math.round(gt.scrollLeft/(gt.clientWidth+16))+1))+' / '+gn},{passive:true});
   gt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ggo(gi()+1)}if(e.key==='ArrowLeft'){e.preventDefault();ggo(gi()-1)}});
+  // 자동 순환: 6초마다 다음 그림, 마우스를 올리거나 포커스가 있거나 화면 밖이면 잠시 멈춤
+  const gp=document.getElementById('gplay');
+  let gStop=matchMedia('(prefers-reduced-motion: reduce)').matches,gHold=false,gSeen=false,gT=0;
+  const gsetBtn=()=>{gp.textContent=gStop?'▶':'❚❚';gp.setAttribute('aria-label',gStop?'자동 넘김 시작':'자동 넘김 멈춤');gp.setAttribute('aria-pressed',String(gStop));gc.setAttribute('aria-live',gStop?'polite':'off')};
+  const gtick=()=>{clearInterval(gT);gT=setInterval(()=>{if(!gStop&&!gHold&&gSeen&&!document.hidden)ggo(gi()+1)},6000)};
+  gp.onclick=()=>{gStop=!gStop;gsetBtn();gtick()};
+  const gwrap=gt.parentElement;
+  gwrap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')gHold=true});
+  gwrap.addEventListener('pointerleave',()=>{gHold=false;gtick()});
+  gt.addEventListener('focusin',()=>{gHold=true});
+  gt.addEventListener('focusout',()=>{gHold=false;gtick()});
+  gt.addEventListener('touchstart',()=>{gtick()},{passive:true});
+  ['gprev','gnext'].forEach(id=>document.getElementById(id).addEventListener('click',gtick));
+  new IntersectionObserver(es=>{gSeen=es[0].isIntersecting},{threshold:.4}).observe(gt);
+  gsetBtn();gtick();
 
   const NET=[
     {k:'uni',ko:'대학·연구기관',en:'Universities',c:'#2F6EA8',n:[['건국대학교','Konkuk Univ.'],['퀸즐랜드대학교(호주)','Univ. of Queensland'],['공주대학교','Kongju Natl. Univ.'],['충북대학교','Chungbuk Natl. Univ.'],['군산대학교','Kunsan Natl. Univ.'],['제주한라대학교','Cheju Halla Univ.'],['제주관광대학교','Jeju Tourism Univ.']]},
