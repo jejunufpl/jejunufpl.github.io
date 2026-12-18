@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>식품가공공정연구실 FPL</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#0B1A2B);--ink:light-dark(#11263F,#E6EEF7);--muted:light-dark(#566A80,#9DB0C4);
+  --navy:light-dark(#071629,#06121F);--sky:light-dark(#E3EFFA,#132C47);--blue:light-dark(#2F6EA8,#7FB3E6);
+  --tan:light-dark(#F7C815,#FFD43B);--line:light-dark(#D6E3EF,#22405F);--card:light-dark(#F6FAFE,#102438);
+  --fd:"Fredoka","Jua","IBM Plex Sans KR",system-ui,sans-serif;--fk:"Jua","Fredoka","IBM Plex Sans KR",system-ui,sans-serif;
+  --fb:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--fb);overflow-x:clip}
+[data-lang=ko] .en,[data-lang=en] .ko{display:none!important}
+h1,h2,h3{font-family:var(--fk);font-weight:400;line-height:1.15;text-wrap:balance;word-break:keep-all;margin:0}
+[data-lang=en] h1,[data-lang=en] h2,[data-lang=en] h3{font-family:var(--fd);font-weight:600}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit}:focus-visible{outline:3px solid var(--tan);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<style>
+/* polish: touch targets, hover only where hover exists, press feedback, no layout shift */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+p,li,figcaption{text-wrap:pretty}
+img{height:auto}
+.links a{min-height:44px;display:inline-flex;align-items:center;transition:background-color .15s ease,opacity .15s ease}
+.lang button{min-height:40px;min-width:44px;transition:background-color .15s ease,color .15s ease}
+.chips a{display:inline-flex;align-items:center;min-height:44px;transition:color .15s ease}
+.row button{min-height:44px;padding:0 18px}
+.pager button{min-width:44px;height:44px;transition:background-color .15s ease,border-color .15s ease}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:scale(.97);transition:transform .1s ease-out}
+.pubs .t a{transition:color .15s ease}
+.glist{min-height:calc(5 * 96px)}
+@media(max-width:860px){.glist{min-height:0}}
+@media (hover:hover){.strip:hover .track{animation-play-state:paused}}
+@media (hover:none){
+  .links a:hover{background:none;opacity:.85}
+  .chips a:hover,.pubs .t a:hover{color:inherit}
+  .galnav button:hover{border-color:var(--line)}
+}
+/* surfaces: soft layered shadows instead of hard borders, subtle image outlines */
+:root{--ring:light-dark(rgba(7,22,41,.07),rgba(255,255,255,.08));--lift:light-dark(rgba(7,22,41,.05),rgba(0,0,0,.35))}
+.m,.grant{border-color:transparent!important;box-shadow:0 0 0 1px var(--ring),0 1px 2px var(--lift),0 4px 12px var(--lift);transition:box-shadow .2s ease,transform .2s ease}
+@media (hover:hover){.m:hover,.grant:hover{box-shadow:0 0 0 1px var(--ring),0 2px 4px var(--lift),0 8px 20px var(--lift)}}
+.rep{box-shadow:inset 0 0 0 1px var(--ring)}
+.photo,.m img,.cover.img,.gslide img{outline:1px solid var(--ring);outline-offset:-1px}
+.gslide img{border-color:transparent!important}
+.mem.wide .m{border-radius:10px}
+.mem.wide .m img{border-radius:50%}
+.otabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:8px 0 22px;overflow-x:auto;scrollbar-width:none}
+.otabs::-webkit-scrollbar{display:none}
+.otabs button{flex:none;border:0;background:none;color:var(--muted);font:600 17px var(--fb);padding:12px 18px;min-height:48px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:inline-flex;align-items:center;gap:8px;transition:color .15s ease,border-color .15s ease}
+.otabs button em{font:600 12px var(--fd);font-style:normal;color:var(--muted);background:var(--sky);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.otabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--tan)}
+.otabs button[aria-selected=true] em{background:var(--navy);color:#fff}
+@media (hover:hover){.otabs button:hover{color:var(--ink)}}
+.opanel .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}
+.opanel .book{grid-template-columns:84px 1fr;gap:18px}
+@media(max-width:700px){.opanel .books{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<div id="app" data-lang="ko">
+
+<style>
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--navy);color:#fff}
+.nav{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--fd);font-weight:700;font-size:20px;white-space:nowrap}
+.brand img{height:40px;width:auto}
+.brand small{font-family:var(--fb);font-weight:600;font-size:13px;opacity:.75}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{text-decoration:none;font-size:15px;padding:8px 12px;border-radius:4px;opacity:.85}
+.links a:hover{opacity:1;background:rgba(255,255,255,.12)}
+.lang{display:flex;background:rgba(255,255,255,.12);border-radius:4px;padding:3px;flex:none}
+.lang button{border:0;background:none;color:#fff;font:600 13px var(--fd);padding:6px 12px;border-radius:4px;cursor:pointer;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--tan);color:#071629}
+@media(max-width:760px){.links{display:none}.lang{margin-left:auto}.brand small{display:none}}
+</style>
+<header class="top">
+  <div class="in nav">
+    <a class="brand" href="#home"><img width="584" height="709" src="img/m22.png" alt="">FPL <small><span class="ko">식품가공공정연구실</span><span class="en">Food Processing Lab</span></small></a>
+    <nav class="links" aria-label="Menu">
+      <a href="#research"><span class="ko">연구분야</span><span class="en">Research</span></a>
+      <a href="#people"><span class="ko">구성원</span><span class="en">People</span></a>
+      <a href="#papers"><span class="ko">연구실적</span><span class="en">Outputs</span></a>
+      <a href="#network"><span class="ko">협력기관</span><span class="en">Network</span></a>
+      <a href="#contact"><span class="ko">연락처</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="bko" aria-pressed="true">KO</button><button id="ben" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--navy);color:#fff;padding-block:48px 40px}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}
+.htext{padding-bottom:24px}
+.uni{font-size:15px;opacity:.8;margin:0 0 14px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p.lead{font-size:17px;max-width:52ch;opacity:.88;margin:18px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:20px;margin-top:22px}
+.chips a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--tan);font-size:15px}
+.chips a:hover{color:var(--tan)}
+.hpic{position:relative;display:flex;justify-content:center;align-items:end;min-height:340px}
+.hpic .logo{width:min(300px,70%)}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.htext{padding-bottom:0}.hpic{min-height:0;padding-top:8px}.hero{padding-block:36px 32px}}
+</style>
+<section class="hero" id="home">
+  <div class="in hgrid">
+    <div class="htext">
+      <p class="uni"><span class="ko">제주대학교 식품생명공학과</span><span class="en">Dept. of Food Science &amp; Biotechnology, Jeju National University</span></p>
+      <h1><span class="ko">식품가공공정연구실</span><span class="en">Food Processing &amp; Engineering Lab</span></h1>
+      <p class="lead"><span class="ko">식품가공공정연구실(FPL)은 식품에멀젼, 식품나노제형화, 식품냉동, 식품물성, 식품업사이클링을 연구합니다.</span><span class="en">The Food Processing Lab (FPL) works on food emulsions, food nano-formulation, food freezing, food physical properties and food upcycling.</span></p>
+      <div class="chips">
+        <a href="#research"><span class="ko">연구분야 보기</span><span class="en">Our research</span></a>
+        <a href="#contact"><span class="ko">학생 모집 안내</span><span class="en">Join the lab</span></a>
+      </div>
+    </div>
+    <div class="hpic">
+      <img width="584" height="709" class="logo" src="img/m22.png" alt="FPL 연구실 로고: 노루 마스코트가 있는 방패 엠블럼">
+    </div>
+  </div>
+</section>
+
+<style>
+.band{padding-block:clamp(56px,7vw,88px)}
+.head{margin-bottom:36px;max-width:60ch}
+.head h2{font-size:clamp(30px,4vw,42px);color:var(--ink)}
+.head p{color:var(--muted);margin:10px 0 0}
+.axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.ax{display:flex;flex-direction:column;gap:18px;border-top:3px solid var(--navy);padding:24px 0 0}
+.axtop{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.axtop img{width:150px;height:130px;object-fit:contain}
+.axno{font:600 13px var(--fd);color:var(--blue)}
+.ax h3{font-size:25px;color:var(--ink);margin-top:2px}
+.ax .desc{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+.subs{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.subs li{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.subs b{color:var(--ink)}
+.subs span.k{color:var(--muted)}
+.rep{background:var(--card);border-radius:6px;padding:14px 16px;display:grid;gap:8px;font-size:14px;line-height:1.5}
+.rep h4{margin:0;font:600 13px var(--fb);color:var(--blue)}
+.rep p{margin:0}
+.rep i.j{font-style:normal;color:var(--muted)}
+.gal{margin-top:48px}
+.galhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.galhead h3{font-size:24px;color:var(--ink)}
+.galhead h3.gtitle{font-family:var(--fd);font-weight:600}
+.galnav{display:flex;align-items:center;gap:10px;font:600 14px var(--fd);color:var(--muted);font-variant-numeric:tabular-nums}
+.galnav button{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;font-size:22px;cursor:pointer}
+.galnav button:hover{border-color:var(--navy)}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;outline-offset:4px}
+.gtrack::-webkit-scrollbar{display:none}
+.gslide{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0}
+.gslide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.gslide figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--ink)}
+.gslide figcaption em{font-style:normal;color:var(--muted)}
+.gslide .tag{display:inline-block;margin-right:8px;font:600 12px var(--fb);background:var(--navy);color:#fff;padding:2px 8px;border-radius:4px}
+@media(max-width:900px){.axes{grid-template-columns:1fr}}
+@media(max-width:480px){.axtop{grid-template-columns:1fr;text-align:center}.axtop img{margin:0 auto}.subs li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="research">
+  <div class="in">
+    <div class="head">
+      <h2><span class="ko">연구분야</span><span class="en">Research</span></h2>
+    </div>
+    <div class="axes">
+      <article class="ax">
+        <div class="axtop"><img loading="lazy" decoding="async" width="283" height="227" src="img/m9.png" alt="">
+          <div><div class="axno"><span class="ko">연구축 1</span><span class="en">Axis 1</span></div>
+          <h3><span class="ko">식품업사이클링과<br>식품나노제형화</span><span class="en">Food upcycling &amp; food nano-formulation</span></h3></div></div>
+        <p class="desc"><span class="ko">감귤 부산물, 곤충, 해조류, 축산 부산물 같은 제주 자원을 업사이클링해 기능성 소재로 만들고, 식품 에멀젼과 리포좀·NLC 같은 나노제형으로 그 기능이 식품 속에서 유지되도록 설계합니다.</span><span class="en">We upcycle Jeju resources such as citrus by-products, insects, seaweed and livestock by-products into functional ingredients, and use food emulsions and nano-formulations (liposomes, NLC) to keep their function intact in food.</span></p>
+        <ul class="subs">
+          <li><b><span class="ko">식품업사이클링</span><span class="en">Food upcycling</span></b><span class="k"><span class="ko">감귤 박·펙틴·식이섬유, 곤충 단백질, 축산·농산 부산물</span><span class="en">Citrus pomace, pectin, dietary fibre, insect protein, agri-livestock by-products</span></span></li>
+          <li><b><span class="ko">식품에멀젼</span><span class="en">Food emulsions</span></b><span class="k"><span class="ko">고에너지 유화, 천연유화제, 유화형 식품</span><span class="en">High-energy emulsification, natural emulsifiers, emulsion-type foods</span></span></li>
+          <li><b><span class="ko">식품나노제형화</span><span class="en">Food nano-formulation</span></b><span class="k"><span class="ko">리포좀, NLC, β-사이클로덱스트린 포접체</span><span class="en">Liposomes, NLC, β-cyclodextrin inclusion complexes</span></span></li>
+        </ul>
+        <div class="rep"><h4><span class="ko">대표 성과</span><span class="en">Highlights</span></h4>
+          <p><i>Sargassum horneri</i> extracts loaded nanostructured lipid carriers <i class="j">· Food Bioscience, 2023</i></p>
+          <p>Ultrasound-assisted enzymatic extraction of citrus pomace yields dietary fiber-rich extract with skin-protective effects <i class="j">· J. Sci. Food Agric., 2026</i></p>
+          <p><span class="ko">부산물 업사이클링 기술 기반 식이섬유 소재화 및 사업화</span><span class="en">Dietary fibre ingredients from by-product upcycling</span> <i class="j"><span class="ko">· 연구과제, 2025–2026</span><span class="en">· Grant, 2025–2026</span></i></p>
+        </div>
+      </article>
+      <article class="ax">
+        <div class="axtop"><img loading="lazy" decoding="async" width="288" height="216" src="img/m17.png" alt="">
+          <div><div class="axno"><span class="ko">연구축 2</span><span class="en">Axis 2</span></div>
+          <h3><span class="ko">식품 냉동과<br>물성 기반 가공 공정</span><span class="en">Food freezing, physical properties &amp; processing</span></h3></div></div>
+        <p class="desc"><span class="ko">냉동·해동, 건조, 초음파 같은 공정 조건이 식품 품질에 미치는 영향을 물성·이화학 분석으로 밝히고, 냉동 농산물, 냉동 유제품, 가정간편식처럼 현장에서 쓰이는 제품 기술로 연결합니다.</span><span class="en">We measure how freezing, thawing, drying and ultrasound change food quality, and carry the results into real products such as frozen produce, frozen dairy and home meal replacements.</span></p>
+        <ul class="subs">
+          <li><b><span class="ko">식품냉동</span><span class="en">Food freezing</span></b><span class="k"><span class="ko">농산물 급속냉동, 해동, 아이스크림 등 냉동 유제품</span><span class="en">Rapid freezing of produce, thawing, frozen dairy such as ice cream</span></span></li>
+          <li><b><span class="ko">식품물성</span><span class="en">Physical properties</span></b><span class="k"><span class="ko">조직감, 레올로지, 겔·입자 특성, 관능 평가</span><span class="en">Texture, rheology, gel and particle properties, sensory</span></span></li>
+          <li><b><span class="ko">가공 공정·제품화</span><span class="en">Processing &amp; products</span></b><span class="k"><span class="ko">열풍·복합·분무건조, 초음파, 가정간편식</span><span class="en">Hot-air, combined and spray drying; ultrasound; home meal replacements</span></span></li>
+        </ul>
+        <div class="rep"><h4><span class="ko">대표 성과</span><span class="en">Highlights</span></h4>
+          <p>Physical characterization and manufacturing of frozen meal kit shredded radish using various freezing and thawing conditions <i class="j">· J. Korean Soc. Food Sci. Nutr., 2022</i></p>
+          <p>Characterization of premium soft ice creams produced from Jersey and Holstein milk <i class="j">· Food Sci. Anim. Resour., 2026</i></p>
+          <p><span class="ko">제주 농축산물 활용 가정간편식 제품 핵심기술 개발 및 사업화 지원</span><span class="en">Core technology for home meal replacements from Jeju produce</span> <i class="j"><span class="ko">· 연구과제, 2025–2027</span><span class="en">· Grant, 2025–2027</span></i></p>
+        </div>
+      </article>
+    </div>
+    <div class="gal">
+      <div class="galhead"><h3 class="gtitle">RESEARCH Graphical abstract</h3>
+        <div class="galnav"><button type="button" id="gprev" aria-label="이전 이미지">‹</button><span id="gcount" aria-live="polite">1 / 3</span><button type="button" id="gnext" aria-label="다음 이미지">›</button></div></div>
+      <div class="gtrack" id="gtrack" tabindex="0" aria-label="RESEARCH Graphical abstract">
+        <figure class="gslide"><a href="img/ga-sargassum.jpg" target="_blank" rel="noopener"><img width="1800" height="695" src="img/ga-sargassum.jpg" alt="괭생이모자반 추출물 NLC 제조, 저장 조건, 분석 결과를 정리한 그래픽 초록" loading="lazy"></a>
+          <figcaption><span class="tag"><span class="ko">식품나노제형화</span><span class="en">Nano-formulation</span></span><i>Sargassum horneri</i> extracts loaded nanostructured lipid carriers <em>· Food Bioscience, 2023</em></figcaption></figure>
+        <figure class="gslide"><a href="img/ga-curcumin.jpg" target="_blank" rel="noopener"><img width="1597" height="886" src="img/ga-curcumin.jpg" alt="커큐민 NLC의 위장관 소화 단계별 방출과 입자 크기 변화 그래픽 초록" loading="lazy"></a>
+          <figcaption><span class="tag"><span class="ko">식품나노제형화</span><span class="en">Nano-formulation</span></span>Digestion stability of curcumin-loaded nanostructured lipid carrier <em>· LWT, 2022</em></figcaption></figure>
+        <figure class="gslide"><a href="img/ga-pectin.jpg" target="_blank" rel="noopener"><img width="1800" height="720" src="img/ga-pectin.jpg" alt="용암해수 전기투석수 농도에 따른 저메톡실 펙틴 겔화와 물성 그래픽 초록" loading="lazy"></a>
+          <figcaption><span class="tag"><span class="ko">식품물성</span><span class="en">Physical properties</span></span>Impact of diverse mineral hardness in electrodialysis water on the ionotropic gelation mechanism of low methoxyl pectin <em>· Int. J. Biol. Macromol., 2024</em></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.strip{background:var(--sky);padding-block:28px;overflow:hidden}
+.track{display:flex;gap:28px;width:max-content;animation:roll 60s linear infinite}
+.track img{height:120px;width:auto;flex:none}
+@keyframes roll{to{transform:translateX(-50%)}}
+</style>
+<div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<style>
+.pi{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:start;margin-bottom:40px}
+.photo{aspect-ratio:3/4;width:100%;max-width:200px;object-fit:cover;border-radius:6px;background:var(--sky);box-shadow:0 0 0 6px var(--sky)}
+.pi h3{font-size:30px}
+.role{color:var(--blue);font-weight:700;margin:4px 0 8px}
+.areas{margin:0 0 20px;font-size:15px;color:var(--muted)}
+.cvg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px}
+.cvg h4{margin:0 0 8px;font-size:15px;color:var(--ink);border-bottom:2px solid var(--tan);display:inline-block;padding-bottom:2px}
+.tl{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px;line-height:1.5}
+.tl li{display:grid;grid-template-columns:84px 1fr;gap:10px}
+.tl b{font:600 14px var(--fd);color:var(--blue);white-space:nowrap}
+@media(max-width:900px){.cvg{grid-template-columns:1fr}}
+.grp{margin-top:28px}
+.grp h4{margin:0 0 12px;font-size:16px;color:var(--ink);border-bottom:2px solid var(--tan);display:inline-block;padding-bottom:2px}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.mem.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mem.wide .m{padding:16px 20px;gap:18px}
+.mem.wide .m img{width:120px;height:120px}
+.mem.wide .m{padding:18px 22px;gap:22px}
+.mem.wide .m b{font-size:19px}
+@media(max-width:640px){.mem.wide .m img{width:96px;height:96px}}
+.grp h4{font-size:20px}
+.mem.wide .m span.d{font-size:14px}
+.mem.wide .m b{font-size:22px;margin:2px 0 4px}
+.mem.wide .m p{font-size:16px;line-height:1.55}
+.alum li{font-size:16px;padding:12px 0}
+@media(max-width:640px){.mem.wide .m b{font-size:20px}.mem.wide .m p{font-size:15px}}
+@media(max-width:640px){.mem.wide{grid-template-columns:1fr}}
+.alum{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 28px}
+.alum li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.alum li span{color:var(--muted);text-align:right}
+.m{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.m img{width:64px;height:64px;object-fit:cover;object-position:30% 20%;border-radius:50%;background:#fff;flex:none}
+.m b{display:block;font-size:17px}.m span.d{font:500 12px var(--fd);color:var(--blue)}
+.m p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+@media(max-width:640px){.pi{grid-template-columns:1fr}.photo{max-width:200px}}
+</style>
+<section class="band" id="people">
+  <div class="in">
+    <div class="head"><h2><span class="ko">구성원</span><span class="en">People</span></h2></div>
+    <div class="pi">
+      <img loading="lazy" decoding="async" width="480" height="640" class="photo" src="img/pi.jpg" alt="천지연 교수 사진">
+      <div>
+        <h3><span class="ko">천지연 교수</span><span class="en">Prof. Chun Ji-Yeon</span></h3>
+        <div class="role"><span class="ko">연구책임자 · 식품가공학</span><span class="en">Principal Investigator · Food Processing</span></div>
+        <p class="areas"><span class="ko">연구분야 · 식품에멀젼, 식품나노제형화, 식품냉동, 식품물성, 식품업사이클링</span><span class="en">Research · Food emulsions, food nano-formulation, food freezing, food physical properties, food upcycling</span></p>
+        <div class="cvg">
+          <div>
+            <h4><span class="ko">학력</span><span class="en">Education</span></h4>
+            <ul class="tl">
+              <li><b>2012</b><span><span class="ko">박사 · 건국대학교 축산식품생명공학</span><span class="en">Ph.D., Food Science of Animal Resources, Konkuk University</span></span></li>
+              <li><b>2006</b><span><span class="ko">석사 · 이화여자대학교 식품학</span><span class="en">M.S., Food Science, Ewha Womans University</span></span></li>
+              <li><b>2004</b><span><span class="ko">학사 · 건국대학교 영양자원학과</span><span class="en">B.S., Nutritional Resources, Konkuk University</span></span></li>
+            </ul>
+          </div>
+          <div>
+            <h4><span class="ko">주요경력</span><span class="en">Career</span></h4>
+            <ul class="tl">
+              <li><b>2015–</b><span><span class="ko">제주대학교 조교수, 부교수, 교수</span><span class="en">Assistant, Associate and Full Professor, Jeju National University</span></span></li>
+              <li><b>2024–</b><span><span class="ko">제주대학교 푸드테크센터장</span><span class="en">Director, JNU FoodTech Center</span></span></li>
+              <li><b>2024–</b><span><span class="ko">(사)제주푸드테크협의회장(학계)</span><span class="en">President (academia), Jeju FoodTech Council</span></span></li>
+              <li><b>2023–2025</b><span><span class="ko">제주대학교 공과대학 첨단기술연구소장</span><span class="en">Director, Advanced Technology Research Institute, College of Engineering, JNU</span></span></li>
+              <li><b>2014–2015</b><span><span class="ko">건국대학교 KU연구교수(조교수), 학술연구교수</span><span class="en">KU Research Professor and Research Professor, Konkuk University</span></span></li>
+              <li><b>2012–2014</b><span><span class="ko">The University of Queensland 박사후연구원</span><span class="en">Postdoctoral Researcher, The University of Queensland</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grp"><h4><span class="ko">박사과정</span><span class="en">Ph.D. students</span></h4>
+      <div class="mem wide">
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/yi-hyeyoon.jpg" alt="이혜윤 사진" style="object-position:center"><div><span class="d">Ph.D.</span><b><span class="ko">이혜윤</span><span class="en">Yi Hye-Yoon</span></b><p><span class="ko">식품콜로이드, 미세제형화</span><span class="en">Food colloids, micro-formulation</span></p></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/choi-dami.jpg" alt="최다미 사진" style="object-position:center"><div><span class="d">Ph.D.</span><b><span class="ko">최다미</span><span class="en">Choi Da-Mi</span></b><p><span class="ko">식육가공, 식품단백질</span><span class="en">Meat processing, food proteins</span></p></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/mun-jiwoo.jpg" alt="문지우 사진" style="object-position:center"><div><span class="d"><span class="ko">Ph.D. · 2027년 3월 진학</span><span class="en">Ph.D. · from March 2027</span></span><b><span class="ko">문지우</span><span class="en">Mun Ji-Woo</span></b><p><span class="ko">식품단백질, 식품냉동</span><span class="en">Food proteins, food freezing</span></p></div></div>
+      </div></div>
+    <div class="grp"><h4><span class="ko">석사과정</span><span class="en">M.S. students</span></h4>
+      <div class="mem wide">
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/choi-jungyeon.jpg" alt="최정연 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 학석연계과정</span><span class="en">M.S. · BS–MS track</span></span><b><span class="ko">최정연</span><span class="en">Choi Jung-Yeon</span></b><p><span class="ko">식품업사이클링, 식품저장</span><span class="en">Food upcycling, food storage</span></p></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/kim-jimin.jpg" alt="김지민 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 학석연계과정</span><span class="en">M.S. · BS–MS track</span></span><b><span class="ko">김지민</span><span class="en">Kim Ji-Min</span></b><p><span class="ko">식품나노제형화, 식품단백질</span><span class="en">Food nano-formulation, food proteins</span></p></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/kim-taewoo.jpg" alt="김태우 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 2027년 3월 입학</span><span class="en">M.S. · from March 2027</span></span><b><span class="ko">김태우</span><span class="en">Kim Tae-Woo</span></b><p><span class="ko">식육가공, 효소가수분해</span><span class="en">Meat processing, enzymatic hydrolysis</span></p></div></div>
+      </div></div>
+    <div class="grp"><h4><span class="ko">학부연구생</span><span class="en">Undergraduate researchers</span></h4>
+      <div class="mem wide">
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/choi-yejin.jpg" alt="최예진 사진" style="object-position:center"><div><span class="d"><span class="ko">B.S. · 2027년 3학년</span><span class="en">B.S. · 3rd year in 2027</span></span><b><span class="ko">최예진</span><span class="en">Choi Ye-Jin</span></b></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="212" height="159" src="img/m7.png" alt=""><div><span class="d"><span class="ko">B.S. · 2027년 3학년</span><span class="en">B.S. · 3rd year in 2027</span></span><b>이현지</b></div></div>
+      </div></div>
+    <div class="grp"><h4><span class="ko">졸업생</span><span class="en">Alumni</span></h4>
+      <ul class="alum">
+        <li><b>홍동완</b><span><span class="ko">제주테크노파크</span><span class="en">Jeju Technopark</span></span></li>
+        <li><b>문효석</b><span><span class="ko">제주테크노파크</span><span class="en">Jeju Technopark</span></span></li>
+        <li><b>부하정</b><span><span class="ko">제주테크노파크</span><span class="en">Jeju Technopark</span></span></li>
+        <li><b>현지은</b><span><span class="ko">스킨큐어메디</span><span class="en">Skincure Medi</span></span></li>
+        <li><b>차은성</b><span><span class="ko">비루트랩</span><span class="en">Biroot Lab</span></span></li>
+        <li><b>남정현</b><span><span class="ko">농촌진흥청</span><span class="en">Rural Development Administration</span></span></li>
+        <li><b>김하영</b><span><span class="ko">피엘씨바이오</span><span class="en">PLC Bio</span></span></li>
+        <li><b>김두리</b><span><span class="ko">한국비엠아이</span><span class="en">Korea BMI</span></span></li>
+        <li><b>박한별</b><span><span class="ko">제주특별자치도개발공사</span><span class="en">Jeju Province Development Corporation</span></span></li>
+        <li><b>현지용</b><span><span class="ko">오설록</span><span class="en">Osulloc</span></span></li>
+      </ul></div>
+  </div>
+</section>
+
+<style>
+#papers{background:var(--card);border-block:1px solid var(--line)}
+.ptop{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:8px}
+.ptop .head{margin-bottom:0}
+.stat{display:flex;gap:8px;flex-wrap:wrap}
+.stat span{font:500 13px var(--fd);background:var(--sky);color:var(--blue);padding:4px 12px;border-radius:4px;white-space:nowrap}
+.pubs{list-style:none;padding:0;margin:0;min-height:calc(8 * 86px)}
+.pubs li{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pubs .y{font:600 15px var(--fd);color:var(--blue);font-variant-numeric:tabular-nums}
+.pubs .t{font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.pubs .t a{text-decoration:none}.pubs .t a:hover{text-decoration:underline;color:var(--blue)}
+.pubs .s{font-size:14px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.tag{font:600 11px var(--fd);padding:1px 8px;border-radius:4px;border:1px solid var(--blue);color:var(--blue)}
+.tag.r{border-color:var(--tan);background:var(--tan);color:#071629}
+.pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:24px}
+.pager button{min-width:40px;height:40px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--fd);cursor:pointer;padding:0 12px}
+.pager button[aria-current=page]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pager button:disabled{opacity:.35;cursor:default}
+.pinfo{text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:560px){.pubs{min-height:0}.pubs li{grid-template-columns:1fr;gap:2px}.pager .num:not([aria-current=page]):not(.edge){display:none}}
+</style>
+<section class="band" id="papers">
+  <div class="in">
+    <div class="ptop">
+      <div class="head"><h2><span class="ko">연구실적</span><span class="en">Research outputs</span></h2></div>
+    </div>
+    <div class="otabs" role="tablist" aria-label="연구실적"><button type="button" role="tab" id="ot-papers" aria-controls="op-papers" aria-selected="true" tabindex="0"><span class="ko">논문</span><span class="en">Publications</span><em>98</em></button><button type="button" role="tab" id="ot-books" aria-controls="op-books" aria-selected="false" tabindex="-1"><span class="ko">저서</span><span class="en">Books</span><em>5</em></button><button type="button" role="tab" id="ot-patents" aria-controls="op-patents" aria-selected="false" tabindex="-1"><span class="ko">특허</span><span class="en">Patents</span><em>10</em></button><button type="button" role="tab" id="ot-grants" aria-controls="op-grants" aria-selected="false" tabindex="-1"><span class="ko">연구과제</span><span class="en">Grants</span><em>22</em></button></div>
+    <div class="opanel" id="op-papers" role="tabpanel" aria-labelledby="ot-papers">
+    <ul class="pubs" id="plist"></ul>
+    <nav class="pager" id="pager" aria-label="Publication pages"></nav>
+    <p class="pinfo" id="pinfo"></p>
+    </div>
+    <div class="opanel" id="op-books" role="tabpanel" aria-labelledby="ot-books" hidden>
+        <ul class="books">
+          <li class="book"><img loading="lazy" decoding="async" width="348" height="480" class="cover img" src="img/book-foodeng.jpg" alt="재미있는 식품공학의 세계 표지"><div><div class="t"><a href="https://www.yes24.com/product/goods/117750060" style="text-decoration:none">재미있는 식품공학의 세계</a></div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · 수학사 · 2023 · ISBN 978-89-7140-742-4</div></div></li>
+          <li class="book"><img loading="lazy" decoding="async" width="350" height="480" class="cover img" src="img/book-freezing.jpg" alt="원리로 배우는 식품 냉동학 표지"><div><div class="t"><a href="https://www.yes24.com/product/goods/63841087" style="text-decoration:none">원리로 배우는 식품 냉동학</a></div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · 수학사 · 2018 · ISBN 978-89-7140-718-9</div></div></li>
+          <li class="book"><div class="cover">기초<br>공학설계</div><div><div class="t">아열대 식품생명공학을 위한 기초공학설계</div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · C&amp;P · ISBN 979-11-87189-55-8</div></div></li>
+          <li class="book"><div class="cover">제주<br>R&amp;D</div><div><div class="t">제주 지역주도형 R&amp;D 발굴 기획 고부가가치식품 기술개발</div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · C&amp;P · ISBN 978-89-97000-58-6</div></div></li>
+          <li class="book"><div class="cover">실험<br>실습서</div><div><div class="t">아열대 식품생명공학 실험실습서</div><div class="s"><span class="ko">공저</span><span class="en">Co-author</span> · C&amp;P · ISBN 979-11-87189-00-8</div></div></li>
+        </ul>
+    </div>
+    <div class="opanel" id="op-patents" role="tabpanel" aria-labelledby="ot-patents" hidden>
+        <ul class="pats">
+          <li class="pat"><span class="st app"><span class="ko">국제</span><span class="en">Intl.</span></span><div><div class="t">Composition for Improving Respiratory Disease Using an Extract of Sargassum horneri</div><div class="s no">2026.09</div></div></li>
+          <li class="pat"><span class="st reg"><span class="ko">국내</span><span class="en">KR</span></span><div><div class="t">흑보리와 돼지감자의 혼합차의 제조 방법</div><div class="s no">10-2885094 · 2025.11</div></div></li>
+          <li class="pat"><span class="st reg"><span class="ko">국내</span><span class="en">KR</span></span><div><div class="t">비건용 식물성 육수의 제조 방법</div><div class="s no">10-2885093 · 2025.11</div></div></li>
+          <li class="pat"><span class="st reg"><span class="ko">국내</span><span class="en">KR</span></span><div><div class="t">글루콘산아연을 이용한 야채수의 제조 방법</div><div class="s no">10-2885095 · 2025.11</div></div></li>
+          <li class="pat"><span class="st reg"><span class="ko">국내</span><span class="en">KR</span></span><div><div class="t">감귤칩을 유효성분으로 포함하는 그래놀라 조성물 및 이의 제조방법</div><div class="s no">10-2683973 · 2024.07</div></div></li>
+          <li class="pat"><span class="st reg"><span class="ko">국내</span><span class="en">KR</span></span><div><div class="t">풋귤 착즙액을 유효성분으로 포함하는 건강 젤리 및 이의 제조방법</div><div class="s no">10-2511661 · 2023.03</div></div></li>
+          <li class="pat"><span class="st app"><span class="ko">국제</span><span class="en">Intl.</span></span><div><div class="t">괭생이모자반 추출물을 이용한 폐 손상 개선 또는 호흡기 질환 개선용 조성물</div><div class="s no">7018042 · 2022.02</div></div></li>
+          <li class="pat"><span class="st app"><span class="ko">국제</span><span class="en">Intl.</span></span><div><div class="t">괭생이모자반 추출물을 이용한 폐 손상 개선 또는 호흡기 질환 개선용 조성물</div><div class="s no">10953054 · 2021.03</div></div></li>
+          <li class="pat"><span class="st reg"><span class="ko">국내</span><span class="en">KR</span></span><div><div class="t">자몽농축액을 포함하는 두부의 제조방법</div><div class="s no">10-2013602 · 2019.08</div></div></li>
+          <li class="pat"><span class="st reg"><span class="ko">국내</span><span class="en">KR</span></span><div><div class="t">구이장치</div><div class="s no">10-1732887 · 2017.04</div></div></li>
+        </ul>
+    </div>
+    <div class="opanel grants" id="op-grants" role="tabpanel" aria-labelledby="ot-grants" hidden>
+        <ul class="glist" id="glist"></ul>
+        <nav class="pager" id="gpager" aria-label="Grant pages"></nav>
+        <script>window.GRANTS=[{"t": "제주 농축산물 활용 가정간편식 제품 핵심기술 개발 및 사업화 지원", "p": "제주RISE센터", "f": "교육부", "s": "2025.10", "e": "2027.02", "n": 2, "r": "pi", "on": true}, {"t": "용암해수 부존 특성 연구·관리체계 고도화 및 산업화 연구", "p": "제주RISE센터", "f": "교육부", "s": "2025.10", "e": "2027.02", "n": 2, "r": "co", "on": true}, {"t": "반려동물 체중조절을 위한 나노제형 커큐민사료첨가제 개발", "p": "RISE", "f": "교육부", "s": "2025.09", "e": "2027.02", "n": 2, "r": "co", "on": true}, {"t": "축산·농산 부산물의 고부가가치 업사이클링 기술 개발 및 사업화", "p": "", "f": "중소벤처기업부", "s": "2025.04", "e": "2026.12", "n": 2, "r": "pi", "on": true}, {"t": "부산물 업사이클링 기술 기반 식이섬유 소재화 및 사업화", "p": "", "f": "제주특별자치도 · 농림축산식품부", "s": "2025.04", "e": "2026.12", "n": 4, "r": "pi", "on": true}, {"t": "가축 사료 첨가를 위한 곤충 단백질 소재 개발(검증)", "p": "", "f": "주식회사 체리부로", "s": "2024.12", "e": "2024.12", "n": 1, "r": "pi", "on": false}, {"t": "저지밀크를 활용한 고부가가치 유제품 개발 및 가공적합성 검증", "p": "", "f": "중소기업기술정보진흥원", "s": "2024.04", "e": "2025.03", "n": 1, "r": "pi", "on": false}, {"t": "제주원물을 활용한 RTD 제품화 컨설팅", "p": "", "f": "(재)제주테크노파크", "s": "2024.03", "e": "2024.11", "n": 1, "r": "pi", "on": false}, {"t": "제주 청정자원 기반 해양바이오 융복합 기술개발 및 실증 지원", "p": "청정바이오", "f": "한국연구재단", "s": "2024.03", "e": "2025.02", "n": 1, "r": "co", "on": false}, {"t": "제주자원 유래 항당뇨, 면역효과가 있는 메디바이오 소재 및 제품개발", "p": "", "f": "한국산업기술진흥원", "s": "2023.06", "e": "2025.12", "n": 3, "r": "pi", "on": false}, {"t": "제주 흑돼지 뒷다리를 이용한 풍미와 저장성이 높은 자연발효 생햄(fermented raw ham) 개발 및 제품화", "p": "", "f": "한국농업기술진흥원", "s": "2023.02", "e": "2023.11", "n": 1, "r": "pi", "on": false}, {"t": "제주 청정 원물을 활용한 펫푸드 개발", "p": "", "f": "한국연구재단", "s": "2022.07", "e": "2022.12", "n": 1, "r": "pi", "on": false}, {"t": "저탄소 청정 제주(CFI Jeju)를 위한 냉장 전기차량 기반 신선물류 배송체계 구축 기술 개발", "p": "", "f": "국토교통과학기술진흥원", "s": "2022.04", "e": "2023.12", "n": 2, "r": "pi", "on": false}, {"t": "제주산 노지감귤과 겨울비트의 열풍건조 및 복합건조 조건 확립", "p": "", "f": "(주)제우스", "s": "2021.10", "e": "2021.12", "n": 1, "r": "pi", "on": false}, {"t": "오레가노 오일을 이용한 에멀전 입자특성 분석", "p": "", "f": "국립농업과학원", "s": "2021.07", "e": "2021.08", "n": 1, "r": "pi", "on": false}, {"t": "곤충의 축산 사료화를 위한 가공 및 제형화 기술 개발", "p": "", "f": "농림식품기술기획평가원", "s": "2021.04", "e": "2023.12", "n": 3, "r": "pi", "on": false}, {"t": "용암해수 미네랄 기반 건강지향성 음료 특성화 사업", "p": "", "f": "한국산업기술진흥원", "s": "2021.04", "e": "2023.12", "n": 3, "r": "pi", "on": false}, {"t": "제주산 흰점박이꽃무지 단백질 가수분해물을 이용한 천연유화제 및 나노콜로이드 개발", "p": "", "f": "한국연구재단", "s": "2021.03", "e": "2022.02", "n": 1, "r": "pi", "on": false}, {"t": "수산식품 유래 건강기능식품 소재화 연구", "p": "", "f": "해양수산과학기술진흥원", "s": "2021.01", "e": "2024.06", "n": 1, "r": "co", "on": false}, {"t": "풋귤 유효성분의 추출공정 최적화 및 식품제형개발", "p": "", "f": "농림식품기술기획평가원", "s": "2021.01", "e": "2021.12", "n": 1, "r": "co", "on": false}, {"t": "지역 농산물 활용 신선 간편식 개발 및 기반기술 개발(지역1)(1주관)", "p": "", "f": "농촌진흥청", "s": "2021.01", "e": "2021.12", "n": 1, "r": "co", "on": false}, {"t": "수확시기별 제주산 농산물의 열풍건조 및 복합건조 조건 확립", "p": "", "f": "(주)제우스", "s": "2021.01", "e": "2021.09", "n": 1, "r": "pi", "on": false}];</script>
+    </div>
+  </div>
+</section>
+<script>window.PUBS=[{"d": "2026.09", "t": "Ultrasound assisted enzymatic protein hydrolysis by defatted Protaetia brevitarsis larvae powder", "j": "Food Science of Animal Resources", "x": "", "r": "", "doi": "10.21203/rs.3.rs-10842966/v1", "acc": 1}, {"d": "2026.08", "t": "Optimization of Bacillus subtilis fermentation conditions to enhance the physicochemical and antioxidant properties of black soldier fly larvae (Hermetia illucens) hydrolysates", "j": "Food Science of Animal Resources", "x": "", "r": "", "doi": "10.21203/rs.3.rs-10572084/v1", "acc": 1}, {"d": "2026.05", "t": "Ultrasound‐assisted enzymatic extraction of citrus pomace yields dietary fiber‐rich extract with skin‐protective effects", "j": "Journal of the Science of Food and Agriculture", "x": "SCIE", "r": "", "doi": ""}, {"d": "2026.05", "t": "Insights into nanostructured lipid carriers for the effective delivery of bioactives in swine and poultry health: review", "j": "Animal Bioscience", "x": "SCIE", "r": "", "doi": "10.5713/ab.250901"}, {"d": "2026.03", "t": "Characterization of premium soft ice creams produced from Jersey and Holstein milk", "j": "Food Science of Animal Resources", "x": "SCIE", "r": "c", "doi": "10.1007/s44463-025-00012-1"}, {"d": "2026.02", "t": "Antioxidant Activity and Inhibitory Effects against Cutibacterium acnes of Jeju Litsea japonica Fruit Extracts Obtained Using Different Solvents", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2026.55.2.175"}, {"d": "2025.11", "t": "Optimization of pre-treatment conditions for the upcycling of citrus pomace waste", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2025.29.4.327"}, {"d": "2025.05", "t": "Effects of Feeding Mandarin and Poultry By-products on Growth Performance and Physicochemical Properties of Black Soldier Fly (Hermetia illucens) Larvae", "j": "Food Science of Animal Resources", "x": "SCIE", "r": "c", "doi": "10.5851/kosfa.2025.e27"}, {"d": "2025.02", "t": "Preparation and stability evaluation of β-glucan-loaded liposomes under high-pressure and ultrasonic homogenization conditions", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2025.29.1.23"}, {"d": "2025.02", "t": "Effects of the cells alive system (CAS) freezing on aged Hanwoo shoulder clod", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2025.29.1.62"}, {"d": "2025.02", "t": "Evaluation of the possibility of black soldier fly larvae as a fishmeal substitute on broiler breeder", "j": "Journal of Insects as Food and Feed", "x": "SCIE", "r": "", "doi": "10.1163/23524588-00001441"}, {"d": "2024.12", "t": "Draft genome sequence of Bremerella cremea LHWP2 isolated from dead ark clam revealing potential nitrogen metabolism pathways", "j": "Microbiology Resource Announcements", "x": "SCOPUS", "r": "", "doi": "10.1128/mra.00974-24"}, {"d": "2024.12", "t": "추출 조건에 따른 제주산 작물 추출물의 항산화 및 항당뇨 활성 비교", "j": "자원과학연구", "x": "", "r": "c", "doi": ""}, {"d": "2024.11", "t": "Impact of diverse mineral hardness in electrodialysis water on the ionotropic gelation mechanism of low methoxyl pectin", "j": "International Journal of Biological Macromolecules", "x": "SCIE", "r": "c", "doi": "10.1016/j.ijbiomac.2024.135695"}, {"d": "2024.09", "t": "Defatted or hydrolyzed black soldier fly larvae have sufficient potential as an alternative to fishmeal for weaned pigs", "j": "Animal Feed Science and Technology", "x": "SCIE", "r": "", "doi": "10.1016/j.anifeedsci.2024.116003"}, {"d": "2024.07", "t": "곤충 단백질 추출물을 적용한 소재의 가공 특성 평가", "j": "Food and Life", "x": "", "r": "", "doi": "10.5851/fl.2024.e7"}, {"d": "2024.05", "t": "Antioxidant Activity of Broccoli and Cabbage Depending on the Extraction Solvent", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2024.28.2.128"}, {"d": "2024.05", "t": "Physicochemical Properties of Spirulina Emulsions under Various Model Beverage Conditions", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2024.53.5.529"}, {"d": "2023.12", "t": "Effect of black soldier fly larvae as substitutes for fishmeal in broiler diet", "j": "Journal of Animal Science and Technology", "x": "SCIE", "r": "c", "doi": "10.5187/JAST.2023.E89"}, {"d": "2023.11", "t": "Effect of Refrigerated Delivery Environment on Quality of Salmon", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2023.27.4.364"}, {"d": "2023.08", "t": "Effect of Mixing Ratio of Kappa Carrageenan and Glucomannan on Quality Characteristics of Jelly Incorporated with Omija Concentrate", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2023.27.3.206"}, {"d": "2023.06", "t": "Sargassum horneri extracts loaded nanostructured lipid carriers: Preparation, physicochemical properties, and in vitro antioxidant activity studies", "j": "Food Bioscience", "x": "SCIE", "r": "c", "doi": "10.1016/j.fbio.2023.102804"}, {"d": "2023.06", "t": "제주산 마유 제조와 포화 및 불포화 지방산 분리", "j": "자원과학연구", "x": "", "r": "c", "doi": ""}, {"d": "2023.05", "t": "Quality Characteristics of Black Soldier Fly Larvae (Hermetia illucens) Powder with Various Drying Method", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2023.27.2.120"}, {"d": "2023.02", "t": "Effect of Simulated Refrigerated Distribution Environment on the Quality of Green Lettuce and Ground Meat", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2023.27.1.19"}, {"d": "2022.11", "t": "Effect of insect protein and protease on growth performance , blood profiles, fecal microflora and gas emission in growing pig", "j": "Journal of Animal Science and Technology", "x": "SCIE", "r": "c", "doi": "10.5187/jast.2022.e77"}, {"d": "2022.08", "t": "Quality Characteristics of Emulsion-Type Chicken Breast Sausages with Black Soldier Fly Larvae (Hermetia illucens L.) Powder", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2022.26.3.156"}, {"d": "2022.08", "t": "Optimization of Spray Drying Conditions for Immature Citrus unshiu Concentrates Using Response Surface Methodology", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2022.51.8.845"}, {"d": "2022.06", "t": "Different Blanching and Thawing Methods Affect the Qualities of Potatoes and Carrots: A Study Done at Jeju Island", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2022.51.6.600"}, {"d": "2022.06", "t": "Effect of Hot Air or Combined Drying Treatment on Physicochemical Properties and Antioxidant Activity of Jeju Beets", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2022.51.6.588"}, {"d": "2022.05", "t": "Effects of Defatting Methods on the Physicochemical Properties of Proteins Extracted from Hermetia illucens Larvae", "j": "Foods", "x": "SCIE", "r": "", "doi": "10.3390/foods11101400"}, {"d": "2022.05", "t": "Current Status and Future Prospects of the Insect Industry as an Alternative Protein Source for Animal Feed", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2022.51.5.395"}, {"d": "2022.05", "t": "Quality Evaluation of Hot Air-Dried Edible Insect 'Protaetia Brevitarsis Larvae' Including Sacrificing Method, Storage Temperature, and Defatting Condition", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2022.26.2.69"}, {"d": "2022.05", "t": "Physical Characterization and Manufacturing of Frozen Meal Kit Shredded Radish Using Various Freezing and Thawing Conditions", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2022.51.5.463"}, {"d": "2022.04", "t": "Digestion stability of curcumin-loaded nanostructured lipid carrier", "j": "LWT-Food Science and Technology", "x": "SCIE", "r": "c", "doi": "10.1016/j.lwt.2022.113474"}, {"d": "2022.03", "t": "Effect of Thickness and Drying Method on Properties of Dried Tangerine Tea", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2022.51.3.245"}, {"d": "2022.02", "t": "Preparation and Quality Characteristics of Jelly According to Various Gelling Agents", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2022.26.1.51"}, {"d": "2021.12", "t": "Physicochemical Properties and Antioxidant Activity of Yogurt with Immature Citrus unshiu", "j": "자원과학연구", "x": "", "r": "c", "doi": ""}, {"d": "2021.11", "t": "제주산 말 지방과 카놀라유 비율을 달리하여 제조한 불포화지방산 강화 유화형 소시지의 품질 특성", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "논문조회안됨"}, {"d": "2021.11", "t": "Changes of Qualities of Onion Flakes During Storage Period Using Different Temperatures", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2021.25.4.410"}, {"d": "2021.11", "t": "Quality Characteristics of Hot Air Dried Potato Flakes According to Storage Conditions of High Relative Humidity and Various Temperature Conditions", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2021.25.4.384"}, {"d": "2021.11", "t": "Quality Characteristics of Emulsion Chicken Breast Sausages with Protaetia brevitarsis Larvae Powder", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2021.25.4.428"}, {"d": "2021.08", "t": "Physicochemical properties of various commercial dried tangerine peel tea products", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/FOODENGPROG.2021.25.3.221"}, {"d": "2021.07", "t": "다양한 추출 및 건조방법으로 제조된 흑무 추출물의 특성", "j": "자원과학연구", "x": "", "r": "c", "doi": ""}, {"d": "2021.06", "t": "Indole-3-carbinol alleviates carbon tetrachloride-induced liver injury by inhibiting inflammatory response and regulating lipid metabolism", "j": "Advances in Traditional Medicine", "x": "SCOPUS", "r": "", "doi": "10.1007/s13596-020-00452-8"}, {"d": "2021.06", "t": "Antioxidant activity of beta-cyclodextrin inclusion complexes containing trans-cinnamaldehyde by DPPH, ABTS and FRAP", "j": "Food Science and Biotechnology", "x": "SCIE", "r": "c", "doi": "10.1007/s10068-021-00914-y"}, {"d": "2021.05", "t": "Change in quality of pork belly and pork shoulder with low temperature hydrostatic pressure and ultrasound treatment during storage", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/FOODENGPROG.2021.25.2.147"}, {"d": "2021.04", "t": "Quality characteristics of immature Citrus unshiu juice jelly", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/JKFN.2021.50.4.410"}, {"d": "2021.02", "t": "Effect of browning inhibitors nacl and cacl2 on the qualities of jeju tamna potatoes during hot-Air drying", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/JKFN.2021.50.2.164"}, {"d": "2021.02", "t": "Processing optimization of onion flakes for home meal replacement type soup", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/JKFN.2021.50.2.155"}, {"d": "2021.02", "t": "Physicochemical and texture properties of commercial stick-type jelly", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2021.25.1.24"}, {"d": "2020.11", "t": "Physicochemical properties of imported dried mango products", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2020.49.11.1252"}, {"d": "2020.08", "t": "Drying carrot slices by combined infrared and hot air dryer and molecular press dehydration method", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2020.49.8.866"}, {"d": "2020.05", "t": "Appearance characteristics and antioxidant activity of jeju coast sargassum horneri according to collecting time", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2020.49.5.485"}, {"d": "2019.11", "t": "Production of evening primrose oil in water (O/W) emulsion by high speed or high pressure homogenization", "j": "Food Engineering Progress", "x": "SCOPUS", "r": "c", "doi": "10.13050/foodengprog.2019.23.4.243"}, {"d": "2019.09", "t": "Fermented black radish (Raphanus sativus L. var. niger) attenuates methionine and choline deficient diet-induced nonalcoholic fatty liver disease in mice", "j": "Food Science & Nutrition", "x": "SCIE", "r": "", "doi": "10.1002/fsn3.1200"}, {"d": "2019.05", "t": "Effect of high-energy emulsification on properties of commercial low-temperature pasteurised milk", "j": "International Journal of Dairy Technology", "x": "SCI", "r": "c", "doi": "10.1111/1471-0307.12596"}, {"d": "2019.04", "t": "Quality characteristics of emulsified sausages of chicken breast according to different types of animal fat", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2019.48.4.433"}, {"d": "2019.04", "t": "Quality characteristics and antioxidative activity of different parts of bitter melon (Momordica charantia L.)", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2019.48.4.418"}, {"d": "2019.02", "t": "Effect of jeju’s tartary buckwheat (fagopyrum tataricum) on antioxidative activity and physicochemical properties of chicken meat emulsion-type sausage", "j": "Journal of the Korean Society of Food Science and Nutrition", "x": "SCOPUS", "r": "c", "doi": "10.3746/jkfn.2019.48.2.231"}, {"d": "2018.08", "t": "건조 녹차잎 첨가량에 따른 열수추출 된 마유의 품질특성관찰", "j": "산업식품공학", "x": "", "r": "c", "doi": ""}, {"d": "2017.12", "t": "Production of low molecular collagen peptides-loaded liposomes using different charged lipids", "j": "Chemistry and Physics of Lipids", "x": "SCI", "r": "f", "doi": ""}, {"d": "2017.08", "t": "시판되는 감귤류 과일식초의 품질특성분석", "j": "한국식품조리과학회지", "x": "", "r": "c", "doi": ""}, {"d": "2017.06", "t": "메밀분말을 첨가한 닭고기 소시지의 품질 특성", "j": "한국가금학회지", "x": "", "r": "c", "doi": ""}, {"d": "2017.05", "t": "Investigation of nanovesicle liposome powder production from soy lecithin by spray drying", "j": "Drying Technology", "x": "SCI", "r": "f", "doi": ""}, {"d": "2016.10", "t": "Change of Multiple-Layered Phospholipid Vesicles Produced by Electrostatic Deposition of Polymers during Storage", "j": "International Journal of Food Engineering", "x": "SCIE", "r": "f", "doi": ""}, {"d": "2016.03", "t": "Pressure Ohmic Thawing: a Feasible Approach for the Rapid", "j": "Food and Bioprocess Technology", "x": "SCIE", "r": "", "doi": ""}, {"d": "2015.12", "t": "Effect of Frozen Storage Temperature on the Quality of Premium Ice Cream", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "", "doi": ""}, {"d": "2015.11", "t": "다양한 냉동 및 해동방법을 이용한 당근의 물리적 특성 관찰", "j": "산업식품공학", "x": "", "r": "c", "doi": ""}, {"d": "2015.10", "t": "다양한 냉해동 방법에 따른 양파의 이화학적 특성 및 영양성분 변화", "j": "한국식품영양과학회지", "x": "", "r": "", "doi": ""}, {"d": "2015.10", "t": "Effect of Various Concentration of beta-Cyclodextrin Inclusion Complexes Containing trans-Cinnamaldehyde by Molecular Self-Assembly", "j": "International Journal of Food Engineering", "x": "SCIE", "r": "c", "doi": ""}, {"d": "2015.08", "t": "다양한 냉동 및 해동공정 조합이 표고버섯의 품질에 미치는 영향", "j": "산업식품공학", "x": "", "r": "c", "doi": ""}, {"d": "2015.04", "t": "Effect of Porcine Collagen Peptides on the Rheological and Sensory Properties of Ice Cream", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "c", "doi": ""}, {"d": "2015.04", "t": "Effects of Ethanol Addition on the Efficiency of Subcritical Water Extraction of Proteins and Amino Acids from Porcine Placenta", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "c", "doi": ""}, {"d": "2015.02", "t": "Effect of Sub- and Super-critical Water Treatment on Physicochemical Properties of Porcine Skin", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "c", "doi": ""}, {"d": "2015.02", "t": "Effect of spray-drying process on physical properties of sodium chloride/maltodextrin complexes", "j": "Powder Technology", "x": "SCI", "r": "", "doi": ""}, {"d": "2015.02", "t": "Antimicrobial Effect of alpha- or beta-Cyclodextrin Complexes with Trans-Cinnamaldehyde Against Staphylococcus aureus and Escherichia coli", "j": "Drying Technology", "x": "SCI", "r": "f", "doi": ""}, {"d": "2015.01", "t": "Physical and antimicrobial properties of trans-cinnamaldehyde nanoemulsions in water melon juice", "j": "LWT-Food Science and Technology", "x": "SCI", "r": "", "doi": ""}, {"d": "2014.12", "t": "Effect of Novel Quick Freezing Techniques Combined with Different Thawing Processes on Beef Quality", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "", "doi": ""}, {"d": "2014.12", "t": "Physicochemical Properties of Chilled Abalone as Influenced by Washing Pretreatment in Citric Acid Combined with High Pressure Processing", "j": "International Journal of Food Engineering", "x": "SCIE", "r": "f", "doi": ""}, {"d": "2014.10", "t": "Effect of NaCl/Monosodium Glutamate (MSG) Mixture on the Sensorial Properties and Quality Characteristics of Model Meat Products", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "f", "doi": ""}, {"d": "2014.10", "t": "Effects of binders combined with glucono-delta-lactone on the quality characteristics of pressure-induced cold-set restructured pork", "j": "Meat Science", "x": "SCI", "r": "f", "doi": ""}, {"d": "2014.08", "t": "Effects of NaCl Replacement with Gamma-Aminobutyric acid (GABA) on the Quality Characteristics and Sensorial Properties of Model Meat Products", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "f", "doi": ""}, {"d": "2014.08", "t": "Effects of Partial Substitutions of NaCl with KCl, CaSO4 and MgSO4 on the Quality and Sensorial Properties of Pork Patties", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "", "doi": ""}, {"d": "2014.07", "t": "Study of the phase separation behaviour of native or preheated WPI with polysaccharides", "j": "Polymer", "x": "SCI", "r": "f", "doi": ""}, {"d": "2014.04", "t": "Effects of pH-Shift Processing and Microbial Transglutaminase on the Gel and Emulsion Characteristics of Porcine Myofibrillar System", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "", "doi": ""}, {"d": "2014.04", "t": "Effects of Concentration and Reaction Time of Trypsin, Pepsin, and Chymotrypsin on the Hydrolysis Efficiency of Porcine Placenta", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "", "doi": ""}, {"d": "2014.02", "t": "Effects of High-Pressure Treatments on the Redox State of Porcine Myoglobin and Color Stability of Pork During Cold Storage", "j": "Food and Bioprocess Technology", "x": "SCIE", "r": "f", "doi": ""}, {"d": "2014.02", "t": "Effect of High Pressure on the Porcine Placenral Hydrolyzing Activity of Pepsin, Trypsin and Chymotrypsin", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "f", "doi": ""}, {"d": "2014.02", "t": "Effects of Water or Brine Immersion Thawing Combined with Ultrasound on Quality Attributes of Frozen Pork Loin", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "", "doi": ""}, {"d": "2013.10", "t": "Effects of High Pressure and Binding Agents on the Quality Characteristics of Restructured Pork", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "", "doi": ""}, {"d": "2013.08", "t": "Effects of High Pressure/High Temperature Processing on the Recovery and Characteristics of Porcine Placenta Hydrolysates", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "", "doi": ""}, {"d": "2013.08", "t": "Applications of Time-Temperature Integrator (TTI) as a Quality Indicator of Grounded Pork Patty", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "f", "doi": ""}, {"d": "2013.06", "t": "Effect of beta-cyclodextrin on physical properties of nanocapsules manufactured by emulsion-diffusion method", "j": "Journal of Food Engineering", "x": "SCI", "r": "c", "doi": ""}, {"d": "2013.06", "t": "Effect of β-Cyclodextrin as a Cryoprotectant on the Stability of Nanocapsules Prepared by Emulsion-Diffusion Method", "j": "Journal of Food Engineering", "x": "SCI", "r": "c", "doi": ""}, {"d": "2013.02", "t": "Studies on Physico-chemical Properties of Chicken Meat Cooked in Electric Oven Combined with Superheated Steam", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "f", "doi": ""}, {"d": "2013.02", "t": "Effect of trans-Cinnamaldehyde and High Pressure Treatment on Physico-chemical and Microbial Properties of Milk during Storage Periods", "j": "Korean Journal for Food Science of Animal Resources", "x": "SCIE", "r": "f", "doi": ""}, {"d": "2013.01", "t": "Formation and Functionality of Multiple-Layered Liposomes by Layer-by-Layer Electrostatic Deposition of Biopolymers", "j": "Food Hydrocolloids", "x": "SCI", "r": "f", "doi": ""}];</script>
+
+<style>
+#works .wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 48px}
+#works h3{font-size:24px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+#works h3 img{width:56px;height:46px;object-fit:contain}
+.sample{font-size:12px;color:var(--muted);margin:0 0 14px}
+.books{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.book{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center}
+.cover{aspect-ratio:3/4;font-family:var(--fk)!important;word-break:keep-all;border-radius:4px 8px 8px 4px;background:linear-gradient(90deg,rgba(0,0,0,.25) 0 7px,transparent 7px),var(--navy);box-shadow:3px 4px 0 var(--tan);display:grid;place-items:center;color:#fff;font:600 10px var(--fd);text-align:center;padding:6px 4px 6px 10px;line-height:1.2}
+.book .t,.pat .t,.grant .t{font-weight:600;line-height:1.45}
+.book .s,.pat .s,.grant .s{font-size:14px;color:var(--muted);margin-top:2px}
+.cover.img{padding:0;width:100%;object-fit:cover;background:none}
+.pats{list-style:none;padding:0;margin:0}
+.pat{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.st{align-self:start;font:600 12px var(--fk);text-align:center;border-radius:8px;padding:5px 0}
+.st.reg{background:var(--navy);color:#fff}
+.st.app{background:var(--sky);color:var(--blue)}
+.pat .no{font-variant-numeric:tabular-nums}
+.grants{grid-column:1/-1}
+.glist{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.grant{display:grid;grid-template-columns:210px 1fr auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 20px}
+.per{font:600 14px var(--fd);color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.per .yrs{display:inline-block;margin-left:6px;font:600 11px var(--fb);color:var(--muted)}
+.grant .pg{color:var(--blue);font-weight:600}
+.per small{display:block;font:500 12px var(--fb);color:var(--muted)}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chips2 span{font:600 12px var(--fb);padding:3px 10px;border-radius:4px;white-space:nowrap}
+.pi-c{background:var(--tan);color:#071629}
+.co-c{border:1px solid var(--line);color:var(--muted)}
+.on-c{background:var(--blue);color:#fff}
+@media(max-width:860px){#works .wgrid{grid-template-columns:1fr}.grant{grid-template-columns:1fr;gap:6px}.chips2{justify-content:flex-start}}
+</style>
+
+<style>
+#network{background:var(--card);border-block:1px solid var(--line)}
+.netfig{position:relative;width:100%;max-width:1040px;margin:0 auto}
+.netfig svg{display:block;width:100%;height:auto;overflow:visible}
+.netfig .lnk{stroke:var(--line);stroke-width:1.2}
+.netfig .lbl{font:500 13px var(--fb);fill:var(--ink)}
+.netfig .hubt{font:700 14px var(--fb);fill:#fff}
+.netfig .ctr{font:700 22px var(--fd);fill:#fff}
+.netleg{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--muted)}
+.netleg span{display:inline-flex;align-items:center;gap:8px}
+.netleg i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.netlist{display:none}
+@media(max-width:760px){.netfig,.netleg{display:none}.netlist{display:grid;gap:22px}}
+.netlist h4{margin:0 0 8px;font-size:17px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.netlist h4 i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.netlist ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.netlist li{font-size:15px;padding:6px 12px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+</style>
+<section class="band" id="network">
+  <div class="in">
+    <div class="head"><h2><span class="ko">협력 네트워크</span><span class="en">Collaboration network</span></h2>
+      <p><span class="ko">함께 연구하고, 과제를 수행하고, 졸업생이 진출한 기관입니다.</span><span class="en">Institutions we research with, work on projects with, and where our graduates now work.</span></p></div>
+    <figure class="netfig" style="margin:0"><svg id="netsvg" viewBox="0 0 1040 840" role="img" aria-label="FPL 협력 네트워크"></svg></figure>
+    <div class="netleg" id="netleg"></div>
+    <div class="netlist" id="netlist"></div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--navy);color:#fff}
+.cgrid{display:grid;grid-template-columns:1fr 1fr 200px;gap:32px;align-items:center}
+.contact h2{font-size:clamp(28px,3.6vw,38px)}
+.contact p{opacity:.85;margin:12px 0 0}
+.join{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px}
+.join li::before{content:"– ";color:var(--tan)}
+.info{background:rgba(255,255,255,.08);border-radius:6px;padding:22px;display:grid;gap:12px;font-size:15px}
+.info dt{font:600 12px var(--fd);color:var(--tan);letter-spacing:.02em}
+.info dd{margin:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row code{font:15px var(--fb);user-select:all;overflow-wrap:anywhere}
+.row button{border:0;background:var(--tan);color:#071629;font:600 13px var(--fb);border-radius:4px;padding:6px 14px;cursor:pointer;min-height:34px}
+.cgrid>img{width:100%}
+.foot{border-top:1px solid rgba(255,255,255,.14);margin-top:48px;padding-top:20px;font-size:13px;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}.cgrid>img{width:160px}}
+</style>
+<section class="band contact" id="contact">
+  <div class="in">
+    <div class="cgrid">
+      <div>
+        <h2><span class="ko">함께 연구해요</span><span class="en">Join us</span></h2>
+        <p><span class="ko">식품 공정과 제주 소재에 관심 있는 학생, 그리고 새로운 식품을 함께 만들어 갈 기업을 기다립니다. 실험실의 공정 기술이 현장의 제품으로 이어지도록, 기업과의 공동연구와 기술 협력은 언제나 환영합니다.</span><span class="en">We welcome students curious about food processing and Jeju's materials, and companies ready to build new foods with us. Joint research and technology partnerships with industry are always welcome, so that what we develop in the lab becomes products in the field.</span></p>
+        <ul class="join">
+          <li><span class="ko">학부연구생 상시 모집</span><span class="en">Undergraduate researchers, year-round</span></li>
+          <li><span class="ko">석사 · 박사 · 석박통합과정</span><span class="en">M.S., Ph.D. and integrated programs</span></li>
+          <li><span class="ko">산학 공동연구 문의 환영</span><span class="en">Industry collaboration welcome</span></li>
+        </ul>
+      </div>
+      <dl class="info">
+        <div><dt><span class="ko">이메일</span><span class="en">Email</span></dt><dd class="row"><code id="mail">chunjiyeon@jejunu.ac.kr</code><button id="copy" type="button"><span class="ko">복사</span><span class="en">Copy</span></button></dd></div>
+        <div><dt><span class="ko">위치</span><span class="en">Location</span></dt><dd><span class="ko">제주대학교 공과대학 1호관 7212호 (제주시 제주대학로 102)</span><span class="en">Room 7212, Engineering Building 1, Jeju National University, 102 Jejudaehak-ro, Jeju</span></dd></div>
+        <div><dt><span class="ko">전화</span><span class="en">Phone</span></dt><dd><span class="ko">064-754-3615</span><span class="en">+82-64-754-3615</span></dd></div>
+      </dl>
+      <img loading="lazy" decoding="async" width="176" height="176" src="img/m21.png" alt="">
+    </div>
+    <div class="foot"><span>© 2026 FPL · Food Processing Lab, Jeju National University</span><span class="ko">식품가공공정연구실</span></div>
+  </div>
+</section>
+</div>
+
+<script>
+{
+  const app=document.getElementById('app'),bko=document.getElementById('bko'),ben=document.getElementById('ben');
+  const setLang=l=>{app.dataset.lang=l;document.documentElement.lang=l;bko.setAttribute('aria-pressed',l==='ko');ben.setAttribute('aria-pressed',l==='en');try{localStorage.setItem('fpl-lang',l)}catch(e){}};
+  bko.onclick=()=>setLang('ko');ben.onclick=()=>setLang('en');
+  try{const s=localStorage.getItem('fpl-lang');if(s)setLang(s)}catch(e){}
+
+  const imgs=[1,2,4,5,6,8,11,13,14,15,16,18,20];
+  const row=imgs.map(n=>`<img loading="lazy" decoding="async" src="img/m${n}.png" alt="">`).join('');
+  document.getElementById('track').innerHTML=row+row;
+
+
+  const P=window.PUBS,per=8,pages=Math.ceil(P.length/per);let pg=1;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const RL={c:['교신저자','Corresponding'],f:['제1저자','First author']};
+  const plist=document.getElementById('plist'),pager=document.getElementById('pager'),pinfo=document.getElementById('pinfo');
+  function show(n,scroll){pg=Math.min(Math.max(1,n),pages);
+    plist.innerHTML=P.slice((pg-1)*per,pg*per).map(p=>{
+      const t=p.doi?`<a href="https://doi.org/${esc(p.doi)}">${esc(p.t)}</a>`:esc(p.t);
+      const r=(p.acc?`<span class="tag"><span class="ko">게재 확정</span><span class="en">Accepted</span></span>`:'')+(p.r?`<span class="tag r"><span class="ko">${RL[p.r][0]}</span><span class="en">${RL[p.r][1]}</span></span>`:'');
+      return `<li><span class="y">${esc(p.d)}</span><div><div class="t">${t}</div><div class="s"><span>${esc(p.j)}</span>${r}</div></div></li>`}).join('');
+    let b=`<button class="edge" data-p="${pg-1}" ${pg===1?'disabled':''} aria-label="이전">‹</button>`;
+    for(let i=1;i<=pages;i++)b+=`<button class="num${i===1||i===pages?' edge':''}" data-p="${i}" ${i===pg?'aria-current="page"':''}>${i}</button>`;
+    b+=`<button class="edge" data-p="${pg+1}" ${pg===pages?'disabled':''} aria-label="다음">›</button>`;
+    pager.innerHTML=b;
+    pinfo.textContent=`${(pg-1)*per+1}–${Math.min(pg*per,P.length)} / ${P.length}`;
+    if(scroll)document.getElementById('papers').scrollIntoView({behavior:'smooth'});
+  }
+  pager.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&!t.disabled)show(+t.dataset.p,true)});
+  show(1,false);
+
+
+  const G=window.GRANTS,gper=5,gpages=Math.ceil(G.length/gper);
+  const glist=document.getElementById('glist'),gpager=document.getElementById('gpager');
+  function gshow(n,scroll){const p=Math.min(Math.max(1,n),gpages);
+    glist.innerHTML=G.slice((p-1)*gper,p*gper).map(g=>{
+      const yrs=g.n>1?`<span class="yrs"><span class="ko">${g.n}개 연차</span><span class="en">${g.n} yrs</span></span>`:'';
+      const on=g.on?`<span class="on-c"><span class="ko">진행중</span><span class="en">Ongoing</span></span>`:'';
+      const rl=g.r==='pi'?`<span class="pi-c"><span class="ko">연구책임자</span><span class="en">PI</span></span>`:`<span class="co-c"><span class="ko">참여연구</span><span class="en">Participant</span></span>`;
+      const sub=(g.p?`<span class="pg">${esc(g.p)}</span> · `:'')+esc(g.f);
+      return `<li class="grant"><div class="per">${esc(g.s)} – ${esc(g.e)}${yrs}</div><div><div class="t">${esc(g.t)}</div><div class="s">${sub}</div></div><div class="chips2">${on}${rl}</div></li>`}).join('');
+    let b=`<button class="edge" data-p="${p-1}" ${p===1?'disabled':''} aria-label="이전">‹</button>`;
+    for(let i=1;i<=gpages;i++)b+=`<button class="num${i===1||i===gpages?' edge':''}" data-p="${i}" ${i===p?'aria-current="page"':''}>${i}</button>`;
+    b+=`<button class="edge" data-p="${p+1}" ${p===gpages?'disabled':''} aria-label="다음">›</button>`;
+    gpager.innerHTML=b;
+    if(scroll)document.getElementById('papers').scrollIntoView({behavior:'smooth'});
+  }
+  gpager.addEventListener('click',e=>{const t=e.target.closest('button');if(t&&!t.disabled)gshow(+t.dataset.p,true)});
+  gshow(1,false);
+
+
+  const gt=document.getElementById('gtrack'),gn=gt.children.length,gc=document.getElementById('gcount');
+  const gi=()=>Math.round(gt.scrollLeft/(gt.clientWidth+16));
+  const ggo=i=>{i=(i+gn)%gn;gt.scrollTo({left:i*(gt.clientWidth+16),behavior:'smooth'})};
+  document.getElementById('gprev').onclick=()=>ggo(gi()-1);
+  document.getElementById('gnext').onclick=()=>ggo(gi()+1);
+  gt.addEventListener('scroll',()=>{gc.textContent=(Math.min(gn,Math.round(gt.scrollLeft/(gt.clientWidth+16))+1))+' / '+gn},{passive:true});
+  gt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ggo(gi()+1)}if(e.key==='ArrowLeft'){e.preventDefault();ggo(gi()-1)}});
+
+  const NET=[
+    {k:'uni',ko:'대학·연구기관',en:'Universities',c:'#2F6EA8',n:[['건국대학교','Konkuk Univ.'],['퀸즐랜드대학교(호주)','Univ. of Queensland'],['공주대학교','Kongju Natl. Univ.'],['충북대학교','Chungbuk Natl. Univ.'],['군산대학교','Kunsan Natl. Univ.'],['제주한라대학교','Cheju Halla Univ.'],['제주관광대학교','Jeju Tourism Univ.']]},
+    {k:'gov',ko:'연구지원·공공기관',en:'Funding & public',c:'#071629',n:[['한국연구재단','NRF'],['교육부','Ministry of Education'],['농림축산식품부','MAFRA'],['농림식품기술기획평가원','IPET'],['농촌진흥청','RDA',1],['국립농업과학원','NAAS'],['한국농업기술진흥원','KOAT'],['해양수산과학기술진흥원','KIMST'],['국토교통과학기술진흥원','KAIA'],['한국산업기술진흥원','KIAT'],['중소벤처기업부','MSS'],['중소기업기술정보진흥원','TIPA'],['제주특별자치도','Jeju Province'],['제주테크노파크','Jeju Technopark',1]]},
+    {k:'ind',ko:'산업체',en:'Industry',c:'#C99A00',n:[['(주)일해','Ilhae Co.'],['제주농장영농조합법인','Jeju Farm'],['(주)제주마미','Jeju Mommy'],['탐라인','Tamrain'],['제주우유','Jeju Milk'],['(주)체리부로','Cherrybro'],['위드이엘','WithEL'],['(주)제우스','Zeus Co.']]},
+    {k:'alu',ko:'졸업생 진출',en:'Alumni',c:'#4E8F7A',n:[['오설록','Osulloc'],['제주특별자치도개발공사','Jeju Dev. Corp.'],['한국비엠아이','Korea BMI'],['피엘씨바이오','PLC Bio'],['비루트랩','Biroot Lab'],['스킨큐어메디','Skincure Medi']]}
+  ];
+  const svgNS='http://www.w3.org/2000/svg';
+  function drawNet(){
+    const en=app.dataset.lang==='en',s=document.getElementById('netsvg');
+    const W=1040,H=840,cx=W/2,cy=H/2,R=240,HR=118;
+    const total=NET.reduce((a,c)=>a+c.n.length,0),gap=0.16,span=2*Math.PI-gap*NET.length;
+    let ang=-Math.PI/2+gap/2,out='',links='',nodes='';
+    NET.forEach(cat=>{
+      const a0=ang,a1=ang+span*cat.n.length/total,am=(a0+a1)/2;
+      const hx=cx+HR*Math.cos(am),hy=cy+HR*Math.sin(am);
+      links+=`<line class="lnk" x1="${cx}" y1="${cy}" x2="${hx}" y2="${hy}" style="stroke:${cat.c};stroke-width:2.5;opacity:.6"/>`;
+      cat.n.forEach((n,i)=>{
+        const a=a0+(a1-a0)*(i+.5)/cat.n.length,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+        links+=`<line class="lnk" x1="${hx}" y1="${hy}" x2="${x}" y2="${y}"/>`;
+        const deg=a*180/Math.PI,left=Math.cos(a)<0,rot=left?deg+180:deg,lx=cx+(R+14)*Math.cos(a),ly=cy+(R+14)*Math.sin(a);
+        nodes+=`<circle cx="${x}" cy="${y}" r="7" fill="${cat.c}"/>`;
+        if(n[2])nodes+=`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#4E8F7A" stroke-width="2.5"/>`;
+        nodes+=`<text class="lbl" x="${lx}" y="${ly}" dy=".35em" text-anchor="${left?'end':'start'}" transform="rotate(${rot.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})">${esc(en?n[1]:n[0])}</text>`;
+      });
+      const tw=Math.max(80,(en?cat.en:cat.ko).length*(en?8:15)+24);
+      out+=`<rect x="${hx-tw/2}" y="${hy-16}" width="${tw}" height="32" rx="16" fill="${cat.c}"/><text class="hubt" x="${hx}" y="${hy}" dy=".35em" text-anchor="middle">${esc(en?cat.en:cat.ko)}</text>`;
+      ang=a1+gap;
+    });
+    s.innerHTML=links+nodes+`<circle cx="${cx}" cy="${cy}" r="60" fill="#fff" stroke="#F7C815" stroke-width="4"/><image href="img/m21.png" x="${cx-54}" y="${cy-56}" width="108" height="108"><title>${en?'FPL mascot Gagong-i':'FPL 마스코트 가공이'}</title></image>`+out;
+    document.getElementById('netleg').innerHTML=NET.map(c=>`<span><i style="background:${c.c}"></i>${esc(en?c.en:c.ko)}</span>`).join('')+`<span><i style="background:none;box-shadow:inset 0 0 0 2.5px #4E8F7A"></i>${en?'Also alumni employer':'졸업생도 진출한 기관'}</span>`;
+    document.getElementById('netlist').innerHTML=NET.map(c=>`<div><h4><i style="background:${c.c}"></i>${esc(en?c.en:c.ko)}</h4><ul>${c.n.map(n=>`<li>${esc(en?n[1]:n[0])}</li>`).join('')}</ul></div>`).join('');
+  }
+  drawNet();
+  new MutationObserver(drawNet).observe(app,{attributes:true,attributeFilter:['data-lang']});
+
+  const OT=[...document.querySelectorAll('.otabs [role=tab]')];
+  const otShow=(b,focus)=>{OT.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)b.focus()};
+  OT.forEach((b,i)=>{b.addEventListener('click',()=>otShow(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();otShow(OT[(i+(e.key==='ArrowRight'?1:-1)+OT.length)%OT.length],true)}})});
+  document.getElementById('copy').onclick=function(){
+    const t=document.getElementById('mail').textContent,b=this,o=b.innerHTML;
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('mail'));const s=getSelection();s.removeAllRanges();s.addRange(r)};
+    try{navigator.clipboard.writeText(t).then(()=>{b.textContent='✓';setTimeout(()=>b.innerHTML=o,1200)},sel)}catch(e){sel()}
+  };
+}
+</script>
+</body>
+</html>
