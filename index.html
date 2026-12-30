@@ -113,7 +113,32 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chips a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--tan);font-size:15px}
 .chips a:hover{color:var(--tan)}
 .hpic{position:relative;display:flex;justify-content:center;align-items:end;min-height:340px}
-.hpic .logo{width:min(300px,70%)}
+.hpic .logo{width:100%;display:block}
+/* 첫 화면 로고: 둥실 떠 있다가 가끔 깡충, 방패 위로 빛이 지나가고 주변이 반짝임 */
+.lgo{position:relative;width:min(300px,70%);margin-inline:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lgo-body{position:relative;display:block;transform-origin:50% 100%;animation:lgoFloat 4s ease-in-out infinite,lgoHop 9s ease-in-out 2s infinite}
+.lgo-body::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:150% 0;-webkit-mask:url(img/m22.png) center/100% 100% no-repeat;mask:url(img/m22.png) center/100% 100% no-repeat;animation:lgoShine 6s ease-in-out 1s infinite}
+.lgo-shadow{display:block;width:56%;height:14px;margin:6px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);animation:lgoShadow 4s ease-in-out infinite}
+.lgo-sp{position:absolute;font-style:normal;color:#FFD43B;font-size:22px;text-shadow:0 0 8px rgba(255,212,59,.7);opacity:0;animation:lgoSp 3.2s ease-in-out infinite}
+.lgo-sp:nth-of-type(1){left:-6%;top:18%}
+.lgo-sp:nth-of-type(2){right:-4%;top:8%;animation-delay:.8s;font-size:16px}
+.lgo-sp:nth-of-type(3){right:-8%;top:58%;animation-delay:1.6s}
+.lgo-sp:nth-of-type(4){left:-2%;top:70%;animation-delay:2.4s;font-size:15px}
+.lgo.wig .lgo-body{animation:lgoWig .7s ease-in-out}
+/* 눈 깜박임: 얼굴색 눈꺼풀이 위에서 내려왔다 올라감 */
+.lid{position:absolute;z-index:1;border-radius:50%;background:#FDDBA2;transform:scaleY(0);transform-origin:50% 0;animation:blink 4.6s infinite}
+.lid::after{content:"";position:absolute;left:12%;right:12%;bottom:22%;height:28%;border-bottom:3px solid #0B2545;border-radius:0 0 50% 50%}
+/* FPL 글자가 한 글자씩 커졌다 제자리로 */
+.lgo-body .ltr{position:absolute;z-index:2;height:auto;transform-origin:50% 60%;animation:ltrPop 6s ease-in-out 1.2s infinite}
+@keyframes ltrPop{0%,12%,100%{transform:scale(1);filter:none}5%{transform:scale(1.28) translateY(-6%);filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}9%{transform:scale(.96)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(0)}93%,94.5%{transform:scaleY(1)}97%{transform:scaleY(0)}}
+@keyframes lgoFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes lgoHop{0%,86%,100%{transform:scale(1,1)}89%{transform:scale(1.06,.92)}93%{transform:translateY(-26px) scale(.96,1.05)}97%{transform:scale(1.03,.97)}}
+@keyframes lgoShine{0%,55%{background-position:150% 0}85%,100%{background-position:-60% 0}}
+@keyframes lgoShadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.82);opacity:.55}}
+@keyframes lgoSp{0%,100%{transform:scale(.3) rotate(0);opacity:0}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+@keyframes lgoWig{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg) translateY(-8px)}45%{transform:rotate(6deg) translateY(-12px)}70%{transform:rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.lgo-body,.lgo-body::after,.lgo-shadow,.lgo-sp,.lid,.lgo-body .ltr{animation:none}.lgo-sp{display:none}}
 @media(max-width:760px){.hgrid{grid-template-columns:1fr}.htext{padding-bottom:0}.hpic{min-height:0;padding-top:8px}.hero{padding-block:36px 32px}}
 </style>
 <section class="hero" id="home">
@@ -128,7 +153,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
     </div>
     <div class="hpic">
-      <img width="584" height="709" class="logo" src="img/m22.png" alt="FPL 연구실 로고: 노루 마스코트가 있는 방패 엠블럼">
+      <div class="lgo" id="lgo">
+        <span class="lgo-body"><img width="584" height="709" class="logo" src="img/m22.png" alt="FPL 연구실 로고: 노루 마스코트가 있는 방패 엠블럼"><i class="lid" style="left:38.7%;top:22.85%;width:6.34%;height:6.91%" aria-hidden="true"></i><i class="lid" style="left:54.97%;top:22.85%;width:6.51%;height:6.91%" aria-hidden="true"></i><img class="ltr" src="img/fpl-F.png" alt="" aria-hidden="true" style="left:13.36%;top:51.76%;width:24.32%"><img class="ltr" src="img/fpl-P.png" alt="" aria-hidden="true" style="left:36.13%;top:51.76%;width:26.2%;animation-delay:.28s"><img class="ltr" src="img/fpl-L.png" alt="" aria-hidden="true" style="left:61.13%;top:51.76%;width:16.95%;animation-delay:.56s"></span>
+        <span class="lgo-shadow" aria-hidden="true"></span>
+        <i class="lgo-sp" aria-hidden="true">✦</i><i class="lgo-sp" aria-hidden="true">✦</i><i class="lgo-sp" aria-hidden="true">✦</i><i class="lgo-sp" aria-hidden="true">✦</i>
+      </div>
     </div>
   </div>
 </section>
@@ -613,6 +642,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   bko.onclick=()=>setLang('ko');ben.onclick=()=>setLang('en');
   try{const s=localStorage.getItem('fpl-lang');if(s)setLang(s)}catch(e){}
 
+  // 첫 화면 로고를 누르면 흔들흔들
+  {const l=document.getElementById('lgo');l.addEventListener('click',()=>{l.classList.remove('wig');void l.offsetWidth;l.classList.add('wig')});l.addEventListener('animationend',e=>{if(e.animationName==='lgoWig')l.classList.remove('wig')})}
   // 가공이의 실험실: 세 장면씩 묶어 영상처럼 차례로 재생
   {
     const band=document.getElementById('lab'),wrap=document.getElementById('lab3'),slots=[...wrap.children],sc=[...document.querySelectorAll('#labpool .scene')],bar=document.getElementById('labbar'),pl=document.getElementById('labplay');
