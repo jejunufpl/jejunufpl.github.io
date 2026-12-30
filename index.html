@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>식품가공공정연구실 FPL</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#FFFFFF,#0B1A2B);--ink:light-dark(#11263F,#E6EEF7);--muted:light-dark(#566A80,#9DB0C4);
   --navy:light-dark(#071629,#06121F);--sky:light-dark(#E3EFFA,#132C47);--blue:light-dark(#2F6EA8,#7FB3E6);
   --tan:light-dark(#F7C815,#FFD43B);--line:light-dark(#D6E3EF,#22405F);--card:light-dark(#F6FAFE,#102438);
-  --fd:"Fredoka","Jua","IBM Plex Sans KR",system-ui,sans-serif;--fk:"Jua","Fredoka","IBM Plex Sans KR",system-ui,sans-serif;
+  --fd:"Fredoka","Do Hyeon","IBM Plex Sans KR",system-ui,sans-serif;--fk:"Do Hyeon","Fredoka","IBM Plex Sans KR",system-ui,sans-serif;
   --fb:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--fb);overflow-x:clip}
 [data-lang=ko] .en,[data-lang=en] .ko{display:none!important}
+body{font-synthesis-weight:none}
 h1,h2,h3{font-family:var(--fk);font-weight:400;line-height:1.15;text-wrap:balance;word-break:keep-all;margin:0}
 [data-lang=en] h1,[data-lang=en] h2,[data-lang=en] h3{font-family:var(--fd);font-weight:600}
 .in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
@@ -39,7 +40,7 @@ button:active{transform:scale(.97);transition:transform .1s ease-out}
 .pubs .t a{transition:color .15s ease}
 .glist{min-height:calc(5 * 96px)}
 @media(max-width:860px){.glist{min-height:0}}
-@media (hover:hover){.strip:hover .track{animation-play-state:paused}}
+
 @media (hover:none){
   .links a:hover{background:none;opacity:.85}
   .chips a:hover,.pubs .t a:hover{color:inherit}
@@ -141,6 +142,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ax{display:flex;flex-direction:column;gap:18px;border-top:3px solid var(--navy);padding:24px 0 0}
 .axtop{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
 .axtop img{width:150px;height:130px;object-fit:contain}
+/* 연구축 그림 모션: 축1 나노입자가 떠오름, 축2 눈송이가 내림, 가공이는 살짝 흔들림 */
+.axfx{position:relative;width:150px;height:130px;overflow:hidden;border-radius:8px}
+.axfx img{display:block;transform-origin:50% 90%;animation:bob 3.2s ease-in-out infinite}
+.axfx i{position:absolute;pointer-events:none;font-style:normal;opacity:0}
+.axfx.nano i{bottom:-14px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,#FFD43B 19% 55%,#E0A800 56%);box-shadow:0 0 0 2px rgba(47,110,168,.35);animation:rise 4.8s ease-in infinite}
+.axfx.snow i{top:-16px;color:#7DB7E8;font-size:14px;text-shadow:0 0 2px #fff;animation:fall 5.4s linear infinite}
+.axfx i:nth-of-type(1){left:8%;animation-delay:0s}
+.axfx i:nth-of-type(2){left:26%;animation-delay:1.6s;transform:scale(.7)}
+.axfx i:nth-of-type(3){left:46%;animation-delay:3.1s}
+.axfx i:nth-of-type(4){left:64%;animation-delay:.8s;transform:scale(.6)}
+.axfx i:nth-of-type(5){left:80%;animation-delay:2.4s}
+.axfx i:nth-of-type(6){left:90%;animation-delay:4s;transform:scale(.8)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.5deg)}}
+@keyframes rise{0%{opacity:0;translate:0 0}15%{opacity:.95}70%{opacity:.8}100%{opacity:0;translate:6px -150px}}
+@keyframes fall{0%{opacity:0;translate:0 0;rotate:0deg}15%{opacity:.9}85%{opacity:.8}100%{opacity:0;translate:-10px 160px;rotate:180deg}}
+.axfx:not(.on) img,.axfx:not(.on) i{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.axfx img,.axfx i{animation:none}.axfx i{display:none}}
 .axno{font:600 13px var(--fd);color:var(--blue)}
 .ax h3{font-size:25px;color:var(--ink);margin-top:2px}
 .ax .desc{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
@@ -168,7 +186,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gslide figcaption em{font-style:normal;color:var(--muted)}
 .gslide .tag{display:inline-block;margin-right:8px;font:600 12px var(--fb);background:var(--navy);color:#fff;padding:2px 8px;border-radius:4px}
 @media(max-width:900px){.axes{grid-template-columns:1fr}}
-@media(max-width:480px){.axtop{grid-template-columns:1fr;text-align:center}.axtop img{margin:0 auto}.subs li{grid-template-columns:1fr;gap:2px}}
+@media(max-width:480px){.axtop{grid-template-columns:1fr;text-align:center}.axtop img,.axtop .axfx{margin:0 auto}.subs li{grid-template-columns:1fr;gap:2px}}
 </style>
 <section class="band" id="research">
   <div class="in">
@@ -177,7 +195,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <div class="axes">
       <article class="ax">
-        <div class="axtop"><img loading="lazy" decoding="async" width="283" height="227" src="img/m9.png" alt="">
+        <div class="axtop"><div class="axfx nano" aria-hidden="true"><img loading="lazy" decoding="async" width="283" height="227" src="img/m9.png" alt=""><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div><div class="axno"><span class="ko">연구축 1</span><span class="en">Axis 1</span></div>
           <h3><span class="ko">식품업사이클링과<br>식품나노제형화</span><span class="en">Food upcycling &amp; food nano-formulation</span></h3></div></div>
         <p class="desc"><span class="ko">감귤 부산물, 곤충, 해조류, 축산 부산물 같은 제주 자원을 업사이클링해 기능성 소재로 만들고, 식품 에멀젼과 리포좀·NLC 같은 나노제형으로 그 기능이 식품 속에서 유지되도록 설계합니다.</span><span class="en">We upcycle Jeju resources such as citrus by-products, insects, seaweed and livestock by-products into functional ingredients, and use food emulsions and nano-formulations (liposomes, NLC) to keep their function intact in food.</span></p>
@@ -193,7 +211,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         </div>
       </article>
       <article class="ax">
-        <div class="axtop"><img loading="lazy" decoding="async" width="288" height="216" src="img/m17.png" alt="">
+        <div class="axtop"><div class="axfx snow" aria-hidden="true"><img loading="lazy" decoding="async" width="288" height="216" src="img/m17.png" alt=""><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></div>
           <div><div class="axno"><span class="ko">연구축 2</span><span class="en">Axis 2</span></div>
           <h3><span class="ko">식품 냉동과<br>물성 기반 가공 공정</span><span class="en">Food freezing, physical properties &amp; processing</span></h3></div></div>
         <p class="desc"><span class="ko">냉동·해동, 건조, 초음파 같은 공정 조건이 식품 품질에 미치는 영향을 물성·이화학 분석으로 밝히고, 냉동 농산물, 냉동 유제품, 가정간편식처럼 현장에서 쓰이는 제품 기술로 연결합니다.</span><span class="en">We measure how freezing, thawing, drying and ultrasound change food quality, and carry the results into real products such as frozen produce, frozen dairy and home meal replacements.</span></p>
@@ -225,12 +243,99 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </section>
 
 <style>
-.strip{background:var(--sky);padding-block:28px;overflow:hidden}
-.track{display:flex;gap:28px;width:max-content;animation:roll 60s linear infinite}
-.track img{height:120px;width:auto;flex:none}
-@keyframes roll{to{transform:translateX(-50%)}}
+/* 가공이의 실험실: 실험 장면이 영상처럼 차례로 바뀌고, 장면마다 액체·거품·눈송이·열기·노즐·그래프가 움직임 */
+.labband{background:var(--sky);padding-block:44px}
+.labhead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.labhead h2{font-size:34px;color:var(--ink);margin:0}
+.labctl{display:flex;align-items:center;gap:10px;flex:0 1 320px}
+.lab3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.slot{margin:0}
+.stage{position:relative;aspect-ratio:4/3;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--lift,0 1px 2px rgba(7,22,41,.08),0 8px 24px rgba(7,22,41,.08))}
+.slot figcaption{font:600 17px var(--fd);color:var(--ink);margin-top:12px;min-height:1.5em;text-wrap:balance}
+.scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .7s ease}
+.scene.cur{opacity:1}
+.sbox{position:relative;width:86%}
+.sbox>img{display:block;width:100%;height:auto;transform-origin:50% 60%}
+.scene.cur .sbox{animation:kb 5.2s ease-out both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
+.tw{font-style:normal;font-size:clamp(10px,2.4vw,15px);color:#F7B500;text-shadow:0 0 3px #fff;animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.3) rotate(0);opacity:0}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+.mist{width:1.8%;aspect-ratio:1;border-radius:50%;background:#B9D8F2;animation:mist 1.5s ease-in infinite}
+@keyframes mist{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(900%);opacity:0}}
+.fx{position:absolute;pointer-events:none}
+.slot:nth-child(2) .scene{transition-delay:.15s}.slot:nth-child(3) .scene{transition-delay:.3s}
+/* 1 추출: 방울이 떨어짐 */
+.drop{width:3.2%;aspect-ratio:3/4;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#F2A01E;box-shadow:0 0 0 1.5px #A8620A;animation:drip 1.1s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(420%) scale(1);opacity:.3}}
+/* 2 관찰: 시험관 거품 */
+.bub{width:4.2%;aspect-ratio:1;border-radius:50%;border:2.5px solid #2F6EA8;background:rgba(227,239,250,.9);animation:bub 2.2s ease-out infinite}
+@keyframes bub{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:1}100%{transform:translateY(-700%) scale(1.1);opacity:0}}
+/* 3 냉동: 눈송이 */
+.flake{font-style:normal;font-size:clamp(10px,2.6vw,16px);color:#7DB7E8;animation:flake 3s linear infinite}
+@keyframes flake{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(130px) rotate(200deg);opacity:0}}
+/* 4 건조: 열기 */
+.heat{width:7%;height:28%;animation:heat 2.4s ease-in-out infinite}
+.heat path{fill:none;stroke:#F08A3C;stroke-width:3;stroke-linecap:round}
+@keyframes heat{0%{transform:translateY(20%);opacity:0}30%{opacity:.9}100%{transform:translateY(-60%);opacity:0}}
+/* 5 프린팅: 노즐 빛 */
+.noz{width:4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,#FFD43B 30% 60%,rgba(255,212,59,0) 70%);animation:noz 2.6s ease-in-out infinite alternate}
+@keyframes noz{0%{transform:translateX(0)}100%{transform:translateX(500%)}}
+/* 6 물성: 화면 그래프가 그려짐 */
+.graph{width:30%;height:22%}
+.graph path{fill:none;stroke:#E0464E;stroke-width:3;stroke-dasharray:140;stroke-dashoffset:140}
+.scene.cur .graph path{animation:draw 2.6s ease-out .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.labbar{flex:1;display:flex;gap:6px}
+.labbar button{flex:1;height:24px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.labbar button span{display:block;width:100%;height:4px;border-radius:2px;background:rgba(7,22,41,.15);overflow:hidden}
+.labbar button span i{display:block;height:100%;width:0;background:var(--navy)}
+.labbar button.done span i{width:100%}
+.labbar button.cur span i{animation:prog var(--dur) linear forwards}
+.labband.paused .labbar button.cur span i,.labband.paused .scene.cur .sbox,.labband.paused .fx{animation-play-state:paused}
+@keyframes prog{to{width:100%}}
+.labplay{flex:none;width:44px;height:44px;border:0;background:none;color:var(--navy);font-size:13px;cursor:pointer;letter-spacing:-1px}
+@media(max-width:760px){.labhead{flex-direction:column;align-items:stretch}.labctl{flex:none}.labhead h2{font-size:24px}.lab3{grid-template-columns:repeat(3,78%);overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px}.slot{scroll-snap-align:start}}
+@media (prefers-reduced-motion:reduce){.fx{display:none}.scene.cur .sbox{animation:none}.scene{transition:none}}
 </style>
-<div class="strip" aria-hidden="true"><div class="track" id="track"></div></div>
+<section class="labband" id="lab">
+  <div class="in">
+    <div class="labhead">
+      <h2><span class="ko">가공이의 실험실</span><span class="en">Gagong-i in the lab</span></h2>
+      <div class="labctl"><div class="labbar" id="labbar"></div><button type="button" class="labplay" id="labplay" aria-label="장면 멈춤">❚❚</button></div>
+    </div>
+    <div class="lab3" id="lab3" role="group" aria-roledescription="carousel" aria-label="가공이의 실험 장면">
+      <figure class="slot"><div class="stage"></div><figcaption aria-live="off"></figcaption></figure>
+      <figure class="slot"><div class="stage"></div><figcaption aria-live="off"></figcaption></figure>
+      <figure class="slot"><div class="stage"></div><figcaption aria-live="off"></figcaption></figure>
+    </div>
+    <div hidden id="labpool">
+      <div class="scene" data-ko="지방 추출" data-en="Fat extraction">
+        <div class="sbox"><img src="img/m11.png" width="250" height="197" alt="가공이가 추출 장치로 지방을 추출하는 모습" loading="lazy" decoding="async"><i class="fx drop" style="left:44.5%;top:55%;animation-delay:0.00s"></i><i class="fx drop" style="left:44.5%;top:55%;animation-delay:0.37s"></i><i class="fx drop" style="left:44.5%;top:55%;animation-delay:0.74s"></i><i class="fx bub" style="left:85%;top:58%;animation-delay:0.0s"></i><i class="fx bub" style="left:89%;top:58%;animation-delay:0.6s"></i><i class="fx bub" style="left:87%;top:58%;animation-delay:1.2s"></i></div></div>
+      <div class="scene" data-ko="육가공품 제조 및 품질분석" data-en="Meat product processing & quality analysis">
+        <div class="sbox"><img src="img/m3.png" width="203" height="159" alt="가공이가 소시지를 만들고 품질을 분석하는 모습" loading="lazy" decoding="async"><svg class="fx heat" style="left:60%;top:38%;animation-delay:0.0s" viewBox="0 0 10 40"><path d="M5 40c-4-5 4-10 0-15s4-10 0-15"/></svg><svg class="fx heat" style="left:70%;top:38%;animation-delay:0.8s" viewBox="0 0 10 40"><path d="M5 40c-4-5 4-10 0-15s4-10 0-15"/></svg><svg class="fx heat" style="left:80%;top:38%;animation-delay:1.6s" viewBox="0 0 10 40"><path d="M5 40c-4-5 4-10 0-15s4-10 0-15"/></svg></div></div>
+      <div class="scene" data-ko="부산물 업사이클링" data-en="By-product upcycling">
+        <div class="sbox"><img src="img/m4.png" width="197" height="155" alt="가공이가 해변에서 해조류를 모으는 모습" loading="lazy" decoding="async"><i class="fx tw" style="left:30%;top:58%;animation-delay:0.00s">✦</i><i class="fx tw" style="left:58%;top:70%;animation-delay:0.45s">✦</i><i class="fx tw" style="left:72%;top:62%;animation-delay:0.90s">✦</i><i class="fx tw" style="left:45%;top:80%;animation-delay:1.35s">✦</i></div></div>
+      <div class="scene" data-ko="초고압 균질을 이용한 미세입자 제조" data-en="Microparticles by high-pressure homogenization">
+        <div class="sbox"><img src="img/m2.png" width="196" height="164" alt="가공이가 초고압 균질기에서 시료를 받는 모습" loading="lazy" decoding="async"><i class="fx drop" style="left:40.2%;top:41%;animation-delay:0.00s"></i><i class="fx drop" style="left:40.2%;top:41%;animation-delay:0.37s"></i><i class="fx drop" style="left:40.2%;top:41%;animation-delay:0.74s"></i></div></div>
+      <div class="scene" data-ko="분무건조 제형화" data-en="Spray-drying formulation">
+        <div class="sbox"><img src="img/m6.png" width="221" height="160" alt="가공이가 분무건조기로 분말을 만드는 모습" loading="lazy" decoding="async"><i class="fx mist" style="left:50%;top:40%;animation-delay:0.0s"></i><i class="fx mist" style="left:53%;top:40%;animation-delay:0.3s"></i><i class="fx mist" style="left:56%;top:40%;animation-delay:0.6s"></i><i class="fx mist" style="left:52%;top:40%;animation-delay:0.9s"></i><i class="fx mist" style="left:55%;top:40%;animation-delay:1.2s"></i></div></div>
+      <div class="scene" data-ko="미세제형의 in vitro 소화 실험" data-en="In vitro digestion of micro-formulations">
+        <div class="sbox"><img src="img/m20.png" width="299" height="218" alt="가공이가 미세제형의 소화 실험 결과를 설명하는 모습" loading="lazy" decoding="async"><i class="fx tw" style="left:78%;top:20%;animation-delay:0.00s">✦</i><i class="fx tw" style="left:92%;top:26%;animation-delay:0.45s">✦</i><i class="fx tw" style="left:70%;top:32%;animation-delay:0.90s">✦</i><i class="fx tw" style="left:86%;top:40%;animation-delay:1.35s">✦</i></div></div>
+      <div class="scene" data-ko="다양한 제형의 물성 분석" data-en="Physical properties of food formulations">
+        <div class="sbox"><img src="img/m13.png" width="234" height="170" alt="가공이가 레오미터로 물성을 측정하는 모습" loading="lazy" decoding="async"><svg class="fx graph" style="left:66%;top:27%" viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M4 6C20 30 40 40 96 44"/></svg></div></div>
+      <div class="scene" data-ko="냉동 유제품 개발" data-en="Frozen dairy products">
+        <div class="sbox"><img src="img/m15.png" width="209" height="165" alt="가공이가 아이스크림 기계 앞에서 아이스크림을 든 모습" loading="lazy" decoding="async"><i class="fx flake" style="left:60%;top:2%;animation-delay:0.0s">❄</i><i class="fx flake" style="left:74%;top:0%;animation-delay:0.8s">❄</i><i class="fx flake" style="left:88%;top:4%;animation-delay:1.6s">❄</i><i class="fx flake" style="left:96%;top:10%;animation-delay:2.4s">❄</i></div></div>
+      <div class="scene" data-ko="제주자원 건조" data-en="Drying Jeju resources">
+        <div class="sbox"><img src="img/m17.png" width="288" height="216" alt="가공이가 건조기에서 감귤 칩 트레이를 꺼내는 모습" loading="lazy" decoding="async"><svg class="fx heat" style="left:46%;top:30%;animation-delay:0.0s" viewBox="0 0 10 40"><path d="M5 40c-4-5 4-10 0-15s4-10 0-15"/></svg><svg class="fx heat" style="left:56%;top:30%;animation-delay:0.8s" viewBox="0 0 10 40"><path d="M5 40c-4-5 4-10 0-15s4-10 0-15"/></svg><svg class="fx heat" style="left:66%;top:30%;animation-delay:1.6s" viewBox="0 0 10 40"><path d="M5 40c-4-5 4-10 0-15s4-10 0-15"/></svg></div></div>
+      <div class="scene" data-ko="식품 3D 프린팅" data-en="3D food printing">
+        <div class="sbox"><img src="img/m16.png" width="256" height="184" alt="가공이가 3D 푸드 프린터 옆에 서 있는 모습" loading="lazy" decoding="async"><i class="fx noz" style="left:50%;top:38%"></i></div></div>
+      <div class="scene" data-ko="동물성부산물 업사이클링" data-en="Animal by-product upcycling">
+        <div class="sbox"><img src="img/m18.png" width="295" height="212" alt="가공이 둘이 동물성 부산물 시트를 자르는 모습" loading="lazy" decoding="async"><i class="fx tw" style="left:42%;top:14%;animation-delay:0.00s">✦</i><i class="fx tw" style="left:62%;top:22%;animation-delay:0.45s">✦</i><i class="fx tw" style="left:50%;top:34%;animation-delay:0.90s">✦</i><i class="fx tw" style="left:38%;top:30%;animation-delay:1.35s">✦</i></div></div>
+      <div class="scene" data-ko="가공공정도 개발" data-en="Process flow design">
+        <div class="sbox"><img src="img/m19.png" width="225" height="158" alt="가공이가 컴퓨터로 가공공정도를 그리는 모습" loading="lazy" decoding="async"><i class="fx noz" style="left:69%;top:31%"></i></div></div>
+    </div>
+  </div>
+</section>
 
 <style>
 .pi{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:start;margin-bottom:40px}
@@ -310,6 +415,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div></div>
     <div class="grp"><h4><span class="ko">석사과정</span><span class="en">M.S. students</span></h4>
       <div class="mem wide">
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/jeon-juwon.jpg" alt="전주원 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 2027년 4학기</span><span class="en">M.S. · 4th semester in 2027</span></span><b><span class="ko">전주원</span><span class="en">Jeon Ju-Won</span></b><p><span class="ko">원물가공, 기능성 분석</span><span class="en">Raw material processing, functional analysis</span></p></div></div>
         <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/choi-jungyeon.jpg" alt="최정연 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 학석연계과정</span><span class="en">M.S. · BS–MS track</span></span><b><span class="ko">최정연</span><span class="en">Choi Jung-Yeon</span></b><p><span class="ko">식품업사이클링, 식품저장</span><span class="en">Food upcycling, food storage</span></p></div></div>
         <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/kim-jimin.jpg" alt="김지민 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 학석연계과정</span><span class="en">M.S. · BS–MS track</span></span><b><span class="ko">김지민</span><span class="en">Kim Ji-Min</span></b><p><span class="ko">식품나노제형화, 식품단백질</span><span class="en">Food nano-formulation, food proteins</span></p></div></div>
         <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/kim-taewoo.jpg" alt="김태우 사진" style="object-position:center"><div><span class="d"><span class="ko">M.S. · 2027년 3월 입학</span><span class="en">M.S. · from March 2027</span></span><b><span class="ko">김태우</span><span class="en">Kim Tae-Woo</span></b><p><span class="ko">식육가공, 효소가수분해</span><span class="en">Meat processing, enzymatic hydrolysis</span></p></div></div>
@@ -317,7 +423,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="grp"><h4><span class="ko">학부연구생</span><span class="en">Undergraduate researchers</span></h4>
       <div class="mem wide">
         <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/choi-yejin.jpg" alt="최예진 사진" style="object-position:center"><div><span class="d"><span class="ko">B.S. · 2027년 3학년</span><span class="en">B.S. · 3rd year in 2027</span></span><b><span class="ko">최예진</span><span class="en">Choi Ye-Jin</span></b></div></div>
-        <div class="m"><img loading="lazy" decoding="async" width="212" height="159" src="img/m7.png" alt=""><div><span class="d"><span class="ko">B.S. · 2027년 3학년</span><span class="en">B.S. · 3rd year in 2027</span></span><b>이현지</b></div></div>
+        <div class="m"><img loading="lazy" decoding="async" width="256" height="256" src="img/lee-hyunji.jpg" alt="이현지 사진" style="object-position:center"><div><span class="d"><span class="ko">B.S. · 2027년 3학년</span><span class="en">B.S. · 3rd year in 2027</span></span><b><span class="ko">이현지</span><span class="en">Lee Hyun-Ji</span></b></div></div>
       </div></div>
     <div class="grp"><h4><span class="ko">졸업생</span><span class="en">Alumni</span></h4>
       <ul class="alum">
@@ -507,9 +613,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   bko.onclick=()=>setLang('ko');ben.onclick=()=>setLang('en');
   try{const s=localStorage.getItem('fpl-lang');if(s)setLang(s)}catch(e){}
 
-  const imgs=[1,2,4,5,6,8,11,13,14,15,16,18,20];
-  const row=imgs.map(n=>`<img loading="lazy" decoding="async" src="img/m${n}.png" alt="">`).join('');
-  document.getElementById('track').innerHTML=row+row;
+  // 가공이의 실험실: 세 장면씩 묶어 영상처럼 차례로 재생
+  {
+    const band=document.getElementById('lab'),wrap=document.getElementById('lab3'),slots=[...wrap.children],sc=[...document.querySelectorAll('#labpool .scene')],bar=document.getElementById('labbar'),pl=document.getElementById('labplay');
+    sc.forEach((s,i)=>slots[i%3].querySelector('.stage').appendChild(s));
+    const G=Math.ceil(sc.length/3),D=6000;band.style.setProperty('--dur',D+'ms');
+    bar.innerHTML=Array.from({length:G},(_,i)=>`<button type="button" aria-label="장면 묶음 ${i+1}"><span><i></i></span></button>`).join('');
+    const bs=[...bar.children];let g=0,t=0,left=D,start=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=false;
+    function go(n){g=(n+G)%G;
+      sc.forEach((s,i)=>{const on=Math.floor(i/3)===g;s.classList.toggle('cur',on);if(on){const b=s.querySelector('.sbox');b.style.animation='none';void b.offsetWidth;b.style.animation=''}});
+      slots.forEach((sl,j)=>{const s=sc[g*3+j];sl.querySelector('figcaption').innerHTML=s?`<span class="ko">${s.dataset.ko}</span><span class="en">${s.dataset.en}</span>`:''});
+      bs.forEach((b,i)=>{b.classList.remove('cur','done');if(i<g)b.classList.add('done')});void bar.offsetWidth;bs[g].classList.add('cur');
+      left=D;arm()}
+    function arm(){clearTimeout(t);if(paused||!seen)return;start=Date.now();t=setTimeout(()=>go(g+1),left)}
+    function hold(){if(start){left=Math.max(0,left-(Date.now()-start));start=0}clearTimeout(t)}
+    const setP=p=>{paused=p;band.classList.toggle('paused',p||!seen);pl.textContent=p?'▶':'❚❚';pl.setAttribute('aria-label',p?'장면 재생':'장면 멈춤');p?hold():arm()};
+    pl.onclick=()=>setP(!paused);
+    bs.forEach((b,i)=>b.onclick=()=>go(i));
+    new IntersectionObserver(es=>{seen=es[0].isIntersecting;band.classList.toggle('paused',paused||!seen);seen?arm():hold()},{threshold:.3}).observe(wrap);
+    document.addEventListener('visibilitychange',()=>{document.hidden?hold():arm()});
+    go(0);setP(paused);
+  }
 
 
   const P=window.PUBS,per=8,pages=Math.ceil(P.length/per);let pg=1;
@@ -558,6 +682,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   document.getElementById('gnext').onclick=()=>ggo(gi()+1);
   gt.addEventListener('scroll',()=>{gc.textContent=(Math.min(gn,Math.round(gt.scrollLeft/(gt.clientWidth+16))+1))+' / '+gn},{passive:true});
   gt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ggo(gi()+1)}if(e.key==='ArrowLeft'){e.preventDefault();ggo(gi()-1)}});
+  // 연구축 모션은 화면에 보일 때만 재생
+  const axo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)));
+  document.querySelectorAll('.axfx').forEach(el=>axo.observe(el));
   // 자동 순환: 6초마다 다음 그림, 마우스를 올리거나 포커스가 있거나 화면 밖이면 잠시 멈춤
   const gp=document.getElementById('gplay');
   let gStop=matchMedia('(prefers-reduced-motion: reduce)').matches,gHold=false,gSeen=false,gT=0;
