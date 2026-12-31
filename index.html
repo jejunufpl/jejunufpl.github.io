@@ -67,6 +67,27 @@ button:active{transform:scale(.97);transition:transform .1s ease-out}
 @media(max-width:700px){.opanel .books{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
+<style>
+/* 새해 인사: 2027년 1월 한 달만 자동으로 보임 (주소 끝에 ?ny=1 을 붙이면 미리보기) */
+.nyC,.nyfx{display:none}
+body.ny-on .nyC{display:grid}
+body.ny-on .nyfx{display:block}
+.nyC{grid-template-columns:auto 420px;gap:20px;align-items:center;margin:0 0 18px;width:max-content;max-width:calc(100% + 140px)}
+.nyC .yr{font:700 64px/1 var(--fd);color:transparent;-webkit-text-stroke:2px var(--tan);letter-spacing:.02em}
+.nyC .msg{font:400 24px var(--fk);color:var(--tan);margin-top:6px}
+.nyC .msg small{display:block;font:500 15px var(--fd);color:#C9D6E6;margin-top:4px}
+.nyC figure{margin:0;position:relative}
+.nyC figure::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,var(--navy) 100%);pointer-events:none}
+.nyC figure img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 84%,transparent);mask-composite:intersect}
+.nyC figcaption{font:500 13px var(--fb);color:#9FB2C8;text-align:center;margin-top:2px}
+.hero{position:relative;overflow:hidden}
+.nyfx{position:absolute;inset:0;pointer-events:none}
+.nyfx i{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;opacity:.9;animation:nyFall 6s linear infinite}
+@keyframes nyFall{to{transform:translateY(760px) rotate(540deg);opacity:0}}
+@media(max-width:1100px){.nyC{grid-template-columns:1fr;width:auto;max-width:100%}.nyC figure{max-width:460px}}
+@media(max-width:760px){.nyC .yr{font-size:48px}}
+@media (prefers-reduced-motion:reduce){.nyfx{display:none!important}}
+</style>
 </head>
 <body>
 <div id="app" data-lang="ko">
@@ -142,8 +163,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media(max-width:760px){.hgrid{grid-template-columns:1fr}.htext{padding-bottom:0}.hpic{min-height:0;padding-top:8px}.hero{padding-block:36px 32px}}
 </style>
 <section class="hero" id="home">
+  <div class="nyfx" aria-hidden="true"><i style="left:32%;background:#FFFFFF;animation-delay:2.2s;animation-duration:7.4s"></i><i style="left:82%;background:#F7C815;animation-delay:3.6s;animation-duration:8.6s"></i><i style="left:62%;background:#7DB7E8;animation-delay:3.3s;animation-duration:5.8s"></i><i style="left:93%;background:#F28C8C;animation-delay:3.2s;animation-duration:7.2s"></i><i style="left:52%;background:#FFFFFF;animation-delay:1.4s;animation-duration:5.6s"></i><i style="left:68%;background:#F28C8C;animation-delay:4.4s;animation-duration:7.7s"></i><i style="left:10%;background:#FFFFFF;animation-delay:4.5s;animation-duration:7.4s"></i><i style="left:40%;background:#F7C815;animation-delay:4.9s;animation-duration:6.1s"></i><i style="left:78%;background:#F28C8C;animation-delay:4.3s;animation-duration:8.7s"></i><i style="left:52%;background:#F28C8C;animation-delay:5.8s;animation-duration:5.5s"></i><i style="left:48%;background:#F7C815;animation-delay:0.2s;animation-duration:7.0s"></i><i style="left:35%;background:#F28C8C;animation-delay:4.7s;animation-duration:8.4s"></i><i style="left:55%;background:#F28C8C;animation-delay:3.4s;animation-duration:7.1s"></i><i style="left:54%;background:#FFFFFF;animation-delay:5.4s;animation-duration:7.7s"></i><i style="left:5%;background:#7DB7E8;animation-delay:5.9s;animation-duration:7.7s"></i><i style="left:22%;background:#7DB7E8;animation-delay:5.8s;animation-duration:8.6s"></i><i style="left:74%;background:#F7C815;animation-delay:4.3s;animation-duration:5.8s"></i><i style="left:75%;background:#7DB7E8;animation-delay:1.7s;animation-duration:5.3s"></i><i style="left:83%;background:#F28C8C;animation-delay:0.5s;animation-duration:8.2s"></i><i style="left:54%;background:#FFFFFF;animation-delay:0.1s;animation-duration:6.7s"></i><i style="left:55%;background:#F7C815;animation-delay:0.3s;animation-duration:7.5s"></i><i style="left:7%;background:#F28C8C;animation-delay:4.3s;animation-duration:6.3s"></i><i style="left:37%;background:#FFFFFF;animation-delay:6.0s;animation-duration:6.2s"></i><i style="left:11%;background:#F7C815;animation-delay:3.6s;animation-duration:5.1s"></i><i style="left:27%;background:#F28C8C;animation-delay:1.7s;animation-duration:6.1s"></i><i style="left:90%;background:#F7C815;animation-delay:5.9s;animation-duration:6.4s"></i><i style="left:48%;background:#FFFFFF;animation-delay:5.4s;animation-duration:6.5s"></i><i style="left:60%;background:#F28C8C;animation-delay:3.9s;animation-duration:7.4s"></i></div>
   <div class="in hgrid">
     <div class="htext">
+      <div class="nyC"><div><div class="yr">2027</div><div class="msg"><span class="ko">새해 복 많이 받으세요</span><span class="en">Happy New Year</span><small>Happy New Year from FPL</small></div></div><figure><img src="img/ny-group.jpg" width="1200" height="545" alt="식품가공공정연구실 구성원 단체사진, 2026 KFN 국제학술대회" loading="lazy" decoding="async"><figcaption><span class="ko">2026 KFN 국제학술대회에서</span><span class="en">At the 2026 KFN International Conference</span></figcaption></figure></div>
       <p class="uni"><span class="ko">제주대학교 식품생명공학과</span><span class="en">Dept. of Food Science &amp; Biotechnology, Jeju National University</span></p>
       <h1><span class="ko">식품가공공정연구실</span><span class="en">Food Processing &amp; Engineering Lab</span></h1>
       <p class="lead"><span class="ko">식품가공공정연구실(FPL)은 식품에멀젼, 식품나노제형화, 식품냉동, 식품물성, 식품업사이클링을 연구합니다.</span><span class="en">The Food Processing Lab (FPL) works on food emulsions, food nano-formulation, food freezing, food physical properties and food upcycling.</span></p>
@@ -645,6 +668,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   bko.onclick=()=>setLang('ko');ben.onclick=()=>setLang('en');
   try{const s=localStorage.getItem('fpl-lang');if(s)setLang(s)}catch(e){}
 
+  // 새해 인사: 한국 시간 기준 2027년 1월에만 보임
+  {const k=new Date(Date.now()+9*3600e3);if((k.getUTCFullYear()===2027&&k.getUTCMonth()===0)||/[?&]ny=1/.test(location.search))document.body.classList.add('ny-on')}
   // 첫 화면 로고를 누르면 흔들흔들
   {const l=document.getElementById('lgo');l.addEventListener('click',()=>{l.classList.remove('wig');void l.offsetWidth;l.classList.add('wig')});l.addEventListener('animationend',e=>{if(e.animationName==='lgoWig')l.classList.remove('wig')})}
   // 가공이의 실험실: 세 장면씩 묶어 영상처럼 차례로 재생
